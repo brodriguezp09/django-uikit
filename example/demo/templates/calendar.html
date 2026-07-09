@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar{% endblock %}
+{% block topbar_title %}Calendar{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Calendario con datos (asuntos propios por día)</h2>
+  <p class="text-sm text-muted-foreground mb-4">
+    Escala de color según el nº de solicitudes. Los fines de semana no son cliqueables.
+    Hover sobre un día con datos para ver el detalle. Las flechas navegan por querystring.
+  </p>
+  <div class="demo-group">
+    <c-calendar :days="dias"
+                year="{{ year }}"
+                month="{{ month }}"
+                clickable_default="true"
+                @uikit-calendar-nav="window.location = '?year=' + $event.detail.year + '&month=' + $event.detail.month"
+                @uikit-calendar-day="document.getElementById('dia-elegido').textContent = $event.detail.date" />
+    <p class="text-sm mt-3">Día seleccionado: <strong id="dia-elegido">—</strong></p>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Sin datos, solo lectura</h2>
+  <div class="demo-group">
+    <c-calendar nav="false" />
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+<c-vars title="" description="" columns="1" />
+<fieldset class="space-y-4" {{ attrs }}>
+  {% if title %}
+  <div class="pb-3 border-b border-border">
+    <legend class="text-sm font-semibold">{{ title }}</legend>
+    {% if description %}<p class="text-xs text-muted-foreground mt-0.5">{{ description }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="grid gap-4
+    {% if columns == '2' %}sm:grid-cols-2
+    {% elif columns == '3' %}sm:grid-cols-3
+    {% endif %}">
+    {{ slot }}
+  </div>
+</fieldset>

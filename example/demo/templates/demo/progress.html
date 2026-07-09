@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Progress — UIKit Demo{% endblock %}
+{% block topbar_title %}Progress{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Sizes ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Sizes</h2>
+    <div class="space-y-4">
+      <c-progress value="60" size="sm" label="Small (sm)" show_value="true" />
+      <c-progress value="60" size="md" label="Medium (md)" show_value="true" />
+      <c-progress value="60" size="lg" label="Large (lg)" show_value="true" />
+      <c-progress value="60" size="xl" label="Extra large (xl)" show_value="true" />
+    </div>
+  </section>
+
+  <!-- ── Colors ─────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Colors</h2>
+    <div class="space-y-3">
+      <c-progress value="75" color="primary"     label="Primary"     show_value="true" />
+      <c-progress value="60" color="success"     label="Success"     show_value="true" />
+      <c-progress value="45" color="warning"     label="Warning"     show_value="true" />
+      <c-progress value="30" color="destructive" label="Destructive" show_value="true" />
+      <c-progress value="55" color="info"        label="Info"        show_value="true" />
+      <c-progress value="80" color="violet-500"  label="Violet"      show_value="true" />
+    </div>
+  </section>
+
+  <!-- ── Indeterminate ──────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Indeterminate</h2>
+    <p class="text-sm text-muted-foreground mb-4">Para cuando no se conoce el progreso total.</p>
+    <div class="space-y-3">
+      <c-progress indeterminate="true" label="Cargando…" />
+      <c-progress indeterminate="true" color="success" size="sm" />
+      <c-progress indeterminate="true" color="info" size="lg" />
+    </div>
+  </section>
+
+  <!-- ── Real-world: upload files ───────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Patrón: subida de archivos</h2>
+    <div class="rounded-lg border border-border bg-card p-4 space-y-3">
+      {% for file in upload_files %}
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-sm">
+          <div class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="font-medium">{{ file.name }}</span>
+            <span class="text-xs text-muted-foreground">{{ file.size }}</span>
+          </div>
+          <span class="text-xs tabular-nums
+                       {% if file.value == 100 %}text-emerald-600{% else %}text-muted-foreground{% endif %}">
+            {% if file.value == 100 %}✓ Completado{% else %}{{ file.value }}%{% endif %}
+          </span>
+        </div>
+        <c-progress value="{{ file.value }}"
+                    color="{% if file.value == 100 %}success{% else %}primary{% endif %}"
+                    size="sm" />
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── Real-world: steps ──────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Patrón: progreso de pasos</h2>
+    <div class="rounded-lg border border-border bg-card p-5 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="font-semibold">Configuración de cuenta</span>
+        <span class="text-muted-foreground">Paso 2 de 4</span>
+      </div>
+      <c-progress value="50" size="md" color="primary" />
+      <div class="grid grid-cols-4 gap-1 text-xs text-center">
+        <span class="text-primary font-medium">Perfil</span>
+        <span class="text-primary font-medium">Equipo</span>
+        <span class="text-muted-foreground">Plan</span>
+        <span class="text-muted-foreground">Pago</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Alpine reactive ────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Interactivo</h2>
+    <div x-data="{val: 40}" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-muted-foreground w-8 text-right tabular-nums" x-text="val + '%'"></span>
+        <input type="range" min="0" max="100" x-model="val"
+               class="flex-1 accent-primary cursor-pointer" />
+      </div>
+      <div class="relative w-full overflow-hidden rounded-full bg-muted h-3">
+        <div class="h-full rounded-full bg-primary transition-all duration-300"
+             :style="'width:' + val + '%'"></div>
+      </div>
+      <p class="text-xs text-muted-foreground">
+        Arrastra el slider para cambiar el valor.
+        <span x-show="val == 100" class="text-emerald-600 font-medium"> ¡Completado!</span>
+      </p>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

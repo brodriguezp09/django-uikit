@@ -1,0 +1,23 @@
+<c-vars href="#" title="" description="" icon="" />
+
+<a href="{{ href }}"
+   class="flex select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+   {{ attrs }}>
+  {% if title %}
+    <div class="flex items-start gap-3">
+      {% if icon %}
+        <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+          {{ icon }}
+        </div>
+      {% endif %}
+      <div>
+        <div class="mb-1 text-sm font-medium leading-none">{{ title }}</div>
+        {% if description %}
+          <p class="text-xs leading-snug text-muted-foreground">{{ description }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <span class="text-sm font-medium">{{ slot }}</span>
+  {% endif %}
+</a>

@@ -1,0 +1,49 @@
+<c-vars name="" value="on" checked="false" disabled="false" size="md" color="primary" label="" />
+<label x-data="{on: {{ checked|lower }}}"
+       style="--sw-active:{% if color == 'primary' %}hsl(var(--primary)){% elif color == 'destructive' %}hsl(var(--destructive)){% elif color == 'emerald-500' %}rgb(16,185,129){% elif color == 'amber-500' %}rgb(245,158,11){% elif color == 'sky-500' %}rgb(14,165,233){% elif color == 'violet-500' %}rgb(139,92,246){% elif color == 'rose-500' %}rgb(244,63,94){% elif color == 'indigo-500' %}rgb(99,102,241){% else %}hsl(var(--primary)){% endif %}"
+       class="inline-flex items-center gap-2.5
+              {% if disabled == 'true' %}opacity-50 cursor-not-allowed{% else %}cursor-pointer select-none{% endif %}"
+       {{ attrs }}>
+
+  <!-- Checkbox real — maneja submit de formulario -->
+  <input type="checkbox"
+         name="{{ name }}"
+         value="{{ value }}"
+         {% if checked == 'true' %}checked{% endif %}
+         {% if disabled == 'true' %}disabled{% endif %}
+         x-ref="chk"
+         @change="on = $event.target.checked"
+         class="sr-only" />
+
+  <!-- Track -->
+  <button type="button"
+          role="switch"
+          :aria-checked="on.toString()"
+          {% if disabled == 'true' %}disabled{% endif %}
+          @click.prevent="on = !on; $refs.chk.checked = on"
+          :style="on ? 'background-color:var(--sw-active)' : 'background-color:hsl(var(--muted-foreground)/0.3)'"
+          class="relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent
+                 transition-colors duration-200 ease-in-out
+                 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                 {% if size == 'sm' %}h-4 w-7{% elif size == 'lg' %}h-7 w-12{% else %}h-5 w-9{% endif %}">
+
+    <!-- Thumb -->
+    <span :style="'transform:translateX(' + (on ? '{% if size == 'sm' %}0.75rem{% elif size == 'lg' %}1.25rem{% else %}1rem{% endif %}' : '0') + ')'"
+          class="pointer-events-none inline-block rounded-full bg-white shadow
+                 transition-transform duration-200 ease-in-out
+                 {% if size == 'sm' %}h-3 w-3{% elif size == 'lg' %}h-6 w-6{% else %}h-4 w-4{% endif %}">
+    </span>
+  </button>
+
+  {% if label %}
+  <span @click.prevent="{% if disabled != 'true' %}on = !on; $refs.chk.checked = on{% endif %}"
+        class="{% if size == 'sm' %}text-xs{% elif size == 'lg' %}text-base{% else %}text-sm{% endif %}">
+    {{ label }}
+  </span>
+  {% endif %}
+  {% if slot %}
+  <span @click.prevent="{% if disabled != 'true' %}on = !on; $refs.chk.checked = on{% endif %}"
+        class="text-sm">{{ slot }}</span>
+  {% endif %}
+
+</label>

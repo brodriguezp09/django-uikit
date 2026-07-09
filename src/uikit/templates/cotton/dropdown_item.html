@@ -1,0 +1,17 @@
+<c-vars href="" variant="default" disabled="false" />
+
+{% if href %}
+  <a href="{{ href }}"
+     class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors cursor-default select-none
+            {% if variant == 'destructive' %}text-destructive hover:bg-destructive/10 focus:bg-destructive/10{% else %}text-foreground hover:bg-accent focus:bg-accent{% endif %}
+            {% if disabled == 'true' %}pointer-events-none opacity-50{% endif %}"
+     {% if disabled == 'true' %}aria-disabled="true" tabindex="-1"{% endif %}
+     data-dd-item {{ attrs }}>{{ slot }}</a>
+{% else %}
+  <button type="button"
+          class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors cursor-default select-none
+                 {% if variant == 'destructive' %}text-destructive hover:bg-destructive/10 focus:bg-destructive/10{% else %}text-foreground hover:bg-accent focus:bg-accent{% endif %}
+                 {% if disabled == 'true' %}pointer-events-none opacity-50{% endif %}"
+          {% if disabled == 'true' %}disabled{% endif %}
+          data-dd-item {{ attrs }}>{{ slot }}</button>
+{% endif %}

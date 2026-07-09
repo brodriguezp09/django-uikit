@@ -1,0 +1,5 @@
+<c-vars shape="rounded" />
+<div data-skeleton
+     class="{% if shape == 'circle' %}rounded-full{% elif shape == 'square' %}rounded-none{% else %}rounded-md{% endif %}"
+     aria-hidden="true"
+     {{ attrs }}></div>

@@ -1,0 +1,27 @@
+<c-vars href="" variant="default" disabled="false" checked="" />
+
+{% if href %}
+  <a href="{{ href }}"
+     class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors cursor-default select-none
+            {% if variant == 'destructive' %}text-destructive hover:bg-destructive/10{% else %}text-foreground hover:bg-accent{% endif %}
+            {% if disabled == 'true' %}pointer-events-none opacity-50{% endif %}"
+     {% if disabled == 'true' %}aria-disabled="true" tabindex="-1"{% endif %}
+     data-mb-item role="menuitem" {{ attrs }}>
+    <span class="flex w-4 shrink-0 items-center justify-center">
+      {% if checked == "true" %}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{% endif %}
+    </span>
+    {{ slot }}
+  </a>
+{% else %}
+  <button type="button"
+          class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors cursor-default select-none
+                 {% if variant == 'destructive' %}text-destructive hover:bg-destructive/10{% else %}text-foreground hover:bg-accent{% endif %}
+                 {% if disabled == 'true' %}pointer-events-none opacity-50{% endif %}"
+          {% if disabled == 'true' %}disabled{% endif %}
+          data-mb-item role="menuitem" {{ attrs }}>
+    <span class="flex w-4 shrink-0 items-center justify-center">
+      {% if checked == "true" %}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{% endif %}
+    </span>
+    {{ slot }}
+  </button>
+{% endif %}

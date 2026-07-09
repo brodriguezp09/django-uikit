@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Form fields{% endblock %}
+{% block topbar_title %}Form fields — Select · Textarea · File{% endblock %}
+
+{% block content %}
+
+{% comment %} ── SELECT ─────────────────────────────────────────────── {% endcomment %}
+<div class="demo-section">
+  <h2>Select</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-select>
+      <option value="">Choose an option…</option>
+      <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+      <option value="cherry">Cherry</option>
+    </c-select>
+
+    <c-select size="sm">
+      <option value="">Small select…</option>
+      <option value="a">Option A</option>
+      <option value="b">Option B</option>
+    </c-select>
+
+    <c-select size="lg">
+      <option value="">Large select…</option>
+      <option value="x">Option X</option>
+      <option value="y">Option Y</option>
+    </c-select>
+
+    <c-select error="true">
+      <option value="">Error state</option>
+      <option value="bad">Bad choice</option>
+    </c-select>
+
+    <c-select disabled>
+      <option value="">Disabled</option>
+    </c-select>
+  </div>
+</div>
+
+{% comment %} ── TEXTAREA ───────────────────────────────────────────── {% endcomment %}
+<div class="demo-section">
+  <h2>Textarea</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-textarea placeholder="Write something…" />
+
+    <c-textarea size="sm" placeholder="Small textarea" rows="2" />
+
+    <c-textarea size="lg" placeholder="Large textarea" rows="6" />
+
+    <c-textarea error="true" placeholder="Has validation error">Invalid content here</c-textarea>
+
+    <c-textarea disabled placeholder="Disabled textarea" />
+  </div>
+</div>
+
+{% comment %} ── INPUT FILE ─────────────────────────────────────────── {% endcomment %}
+<div class="demo-section">
+  <h2>File input</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-input-file />
+
+    <c-input-file size="sm" />
+
+    <c-input-file size="lg" accept="image/*" />
+
+    <c-input-file multiple accept=".pdf,.doc,.docx" />
+
+    <c-input-file disabled />
+  </div>
+</div>
+
+{% comment %} ── COMBINADOS ─────────────────────────────────────────── {% endcomment %}
+<div class="demo-section">
+  <h2>Form example</h2>
+  <form style="display:flex;flex-direction:column;gap:1.25rem;max-width:24rem">
+
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Name</label>
+      <c-input placeholder="Jane Doe" name="name" />
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Country</label>
+      <c-select name="country">
+        <option value="">Select country…</option>
+        <option value="es">Spain</option>
+        <option value="us">United States</option>
+        <option value="gb">United Kingdom</option>
+      </c-select>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Bio</label>
+      <c-textarea name="bio" placeholder="Tell us about yourself…" />
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Avatar</label>
+      <c-input-file name="avatar" accept="image/*" />
+    </div>
+
+    <div class="demo-row">
+      <c-button type="submit">Save profile</c-button>
+      <c-button variant="outline" type="reset">Reset</c-button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

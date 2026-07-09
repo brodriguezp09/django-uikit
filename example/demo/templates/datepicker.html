@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Datepicker{% endblock %}
+{% block topbar_title %}Datepicker{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Básico</h2>
+  <div class="demo-group" style="max-width:280px;">
+    <c-datepicker name="fecha" placeholder="Seleccionar fecha" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Con valor inicial</h2>
+  <div class="demo-group" style="max-width:280px;">
+    <c-datepicker name="nacimiento" value="1990-06-15" placeholder="Fecha de nacimiento" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Tamaños</h2>
+  <div class="demo-group" style="display:flex;flex-direction:column;gap:0.75rem;max-width:280px;">
+    <c-datepicker name="d1" size="sm" placeholder="Small" />
+    <c-datepicker name="d2" size="md" placeholder="Medium (default)" />
+    <c-datepicker name="d3" size="lg" placeholder="Large" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Dentro de un formulario</h2>
+  <div class="demo-group" style="max-width:360px;">
+    <c-card>
+      <c-card-header>
+        <c-card-title>Reserva</c-card-title>
+        <c-card-description>Elige la fecha de inicio y fin.</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div>
+            <div class="demo-label">Fecha de inicio</div>
+            <c-datepicker name="desde" placeholder="Desde..." />
+          </div>
+          <div>
+            <div class="demo-label">Fecha de fin</div>
+            <c-datepicker name="hasta" placeholder="Hasta..." />
+          </div>
+        </div>
+      </c-card-content>
+      <c-card-footer>
+        <c-button>Reservar</c-button>
+        <c-button variant="outline">Cancelar</c-button>
+      </c-card-footer>
+    </c-card>
+  </div>
+</div>
+
+{% endblock %}

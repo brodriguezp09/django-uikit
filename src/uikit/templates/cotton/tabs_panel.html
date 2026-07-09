@@ -1,0 +1,9 @@
+<c-vars tab="" />
+<div role="tabpanel"
+     x-show="active==='{{ tab }}'"
+     x-transition:enter="transition ease-out duration-150"
+     x-transition:enter-start="opacity-0 translate-y-0.5"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     {{ attrs }}>
+  {{ slot }}
+</div>

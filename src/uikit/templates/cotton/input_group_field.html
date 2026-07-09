@@ -1,0 +1,8 @@
+<c-vars size="md" type="text" placeholder="" name="" value="" />
+<input type="{{ type }}"
+       {% if name %}name="{{ name }}"{% endif %}
+       {% if value %}value="{{ value }}"{% endif %}
+       placeholder="{{ placeholder }}"
+       class="flex-1 min-w-0 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50
+              {% if size == 'sm' %}h-9 px-2 py-1 text-xs{% elif size == 'lg' %}h-11 px-4 py-3 text-base{% else %}h-10 px-3 py-2 text-sm{% endif %}"
+       {{ attrs }} />

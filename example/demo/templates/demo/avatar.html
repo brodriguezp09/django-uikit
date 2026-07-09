@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Avatar — UIKit Demo{% endblock %}
+{% block topbar_title %}Avatar{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Sizes ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Sizes</h2>
+    <div class="flex items-end gap-4">
+      <c-avatar alt="Borja Rodríguez" size="sm" />
+      <c-avatar alt="Borja Rodríguez" size="md" />
+      <c-avatar alt="Borja Rodríguez" size="lg" />
+      <c-avatar alt="Borja Rodríguez" size="xl" />
+      <c-avatar alt="Borja Rodríguez" size="2xl" />
+    </div>
+  </section>
+
+  <!-- ── With image + fallback ───────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Image &amp; initials fallback</h2>
+    <div class="flex items-center gap-4">
+      <c-avatar src="https://i.pravatar.cc/150?img=1" alt="Borja Rodríguez" size="lg" />
+      <c-avatar src="https://i.pravatar.cc/150?img=5" alt="Ana García" size="lg" />
+      <c-avatar src="https://broken-url.example/img.jpg" alt="Carlos López" size="lg" />
+      <c-avatar alt="María Sanz" size="lg" />
+      <c-avatar size="lg" />
+    </div>
+    <p class="text-xs text-muted-foreground mt-2">Third avatar has a broken URL — falls back to initials automatically.</p>
+  </section>
+
+  <!-- ── Status indicator ────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Status</h2>
+    <div class="flex items-center gap-5">
+      {% for user in users_status %}
+      <div class="flex flex-col items-center gap-1.5">
+        <c-avatar alt="{{ user.name }}" size="lg" status="{{ user.status }}" />
+        <span class="text-xs text-muted-foreground">{{ user.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── Shape square ────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Square shape</h2>
+    <div class="flex items-end gap-4">
+      <c-avatar alt="Borja Rodríguez" size="sm"  shape="square" />
+      <c-avatar alt="Ana García"      size="md"  shape="square" />
+      <c-avatar alt="Carlos López"    size="lg"  shape="square" />
+      <c-avatar src="https://i.pravatar.cc/150?img=1" alt="María Sanz" size="xl" shape="square" />
+    </div>
+  </section>
+
+  <!-- ── Color palette ───────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Deterministic colors</h2>
+    <div class="flex flex-wrap gap-3">
+      {% for user in users_colors %}
+      <div class="flex flex-col items-center gap-1.5">
+        <c-avatar alt="{{ user }}" size="md" />
+        <span class="text-[10px] text-muted-foreground">{{ user|slice:":8" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── Avatar group ────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Avatar group</h2>
+    <div class="space-y-5">
+
+      <div class="flex items-center gap-3">
+        <c-avatar-group>
+          {% for user in users_group %}
+          <c-avatar alt="{{ user.name }}" src="{{ user.src }}"
+                    class="ring-2 ring-background" />
+          {% endfor %}
+        </c-avatar-group>
+        <span class="text-sm text-muted-foreground">{{ users_group|length }} members</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <c-avatar-group overflow="+5" size="lg">
+          {% for user in users_group %}
+          <c-avatar alt="{{ user.name }}" src="{{ user.src }}" size="lg"
+                    class="ring-2 ring-background" />
+          {% endfor %}
+        </c-avatar-group>
+        <span class="text-sm text-muted-foreground">12 collaborators</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── In context: user list ───────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">In context</h2>
+    <div class="space-y-2">
+      {% for user in users_list %}
+      <div class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-border bg-card">
+        <c-avatar alt="{{ user.name }}" status="{{ user.status }}" size="md" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium truncate">{{ user.name }}</p>
+          <p class="text-xs text-muted-foreground truncate">{{ user.email }}</p>
+        </div>
+        <c-badge variant="{{ user.badge_variant }}" size="sm">{{ user.role }}</c-badge>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

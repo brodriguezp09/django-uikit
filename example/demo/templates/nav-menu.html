@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Navigation Menu{% endblock %}
+{% block topbar_title %}Navigation Menu{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Básico — links con panel desplegable</h2>
+  <c-nav-menu>
+
+    <c-nav-menu-item>
+      <c-slot name="trigger">Componentes</c-slot>
+      <c-nav-menu-link href="#" title="Accordion" description="Secciones colapsables con animación suave." />
+      <c-nav-menu-link href="#" title="Alert" description="Mensajes de feedback: info, éxito, error, aviso." />
+      <c-nav-menu-link href="#" title="Button" description="Botones de acción en múltiples variantes." />
+      <c-nav-menu-link href="#" title="Card" description="Contenedor con cabecera, cuerpo y pie de página." />
+      <c-nav-menu-link href="#" title="Dialog" description="Modal con backdrop, animación y tamaños." />
+      <c-nav-menu-link href="#" title="Datepicker" description="Selector de fecha con calendario nativo." />
+    </c-nav-menu-item>
+
+    <c-nav-menu-item href="#">Documentación</c-nav-menu-item>
+    <c-nav-menu-item href="#">GitHub</c-nav-menu-item>
+
+    <c-nav-menu-item>
+      <c-slot name="trigger">Compañía</c-slot>
+      <c-nav-menu-link href="#" title="Sobre nosotros" description="Nuestra historia, misión y valores." />
+      <c-nav-menu-link href="#" title="Blog" description="Artículos y novedades del equipo." />
+      <c-nav-menu-link href="#" title="Trabaja con nosotros" description="Únete al equipo y construye el futuro." />
+      <c-nav-menu-link href="#" title="Contacto" description="Habla con nuestro equipo de soporte." />
+    </c-nav-menu-item>
+
+  </c-nav-menu>
+</div>
+
+<div class="demo-section">
+  <h2>Con iconos en los links</h2>
+  <c-nav-menu>
+
+    <c-nav-menu-item>
+      <c-slot name="trigger">Productos</c-slot>
+      <c-nav-menu-link href="#"
+        title="Analytics"
+        description="Métricas en tiempo real de tu negocio.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+      <c-nav-menu-link href="#"
+        title="Automatización"
+        description="Flujos de trabajo automáticos sin código.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+      <c-nav-menu-link href="#"
+        title="Integraciones"
+        description="Conecta con más de 100 herramientas.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+      <c-nav-menu-link href="#"
+        title="Seguridad"
+        description="Cifrado de extremo a extremo y auditoría.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+    </c-nav-menu-item>
+
+    <c-nav-menu-item href="#">Precios</c-nav-menu-item>
+    <c-nav-menu-item href="#">Clientes</c-nav-menu-item>
+
+    <c-nav-menu-item>
+      <c-slot name="trigger">Recursos</c-slot>
+      <c-nav-menu-link href="#"
+        title="Documentación"
+        description="Guías completas y referencia de la API.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+      <c-nav-menu-link href="#"
+        title="Changelog"
+        description="Novedades y mejoras de cada versión.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+      <c-nav-menu-link href="#"
+        title="Comunidad"
+        description="Foro, Discord y ejemplos de la comunidad.">
+        <c-slot name="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </c-slot>
+      </c-nav-menu-link>
+    </c-nav-menu-item>
+
+  </c-nav-menu>
+</div>
+
+<div class="demo-section">
+  <h2>Panel ancho (mega-menú)</h2>
+  <c-nav-menu>
+
+    <c-nav-menu-item width="xl">
+      <c-slot name="trigger">Soluciones</c-slot>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.25rem;padding:0.25rem;">
+        <c-nav-menu-link href="#" title="E-commerce" description="Tiendas online escalables con pagos integrados." />
+        <c-nav-menu-link href="#" title="SaaS" description="Infraestructura para aplicaciones de suscripción." />
+        <c-nav-menu-link href="#" title="Marketplaces" description="Plataformas multi-vendedor con comisiones." />
+        <c-nav-menu-link href="#" title="Fintech" description="Procesamiento de pagos y banca digital." />
+        <c-nav-menu-link href="#" title="Educación" description="LMS y plataformas de cursos online." />
+        <c-nav-menu-link href="#" title="Salud" description="Gestión clínica y telemedicina." />
+      </div>
+    </c-nav-menu-item>
+
+    <c-nav-menu-item href="#">Casos de uso</c-nav-menu-item>
+    <c-nav-menu-item href="#">Contacto</c-nav-menu-item>
+
+  </c-nav-menu>
+</div>
+
+<div class="demo-section">
+  <h2>Solo links simples</h2>
+  <c-nav-menu>
+    <c-nav-menu-item href="#">Inicio</c-nav-menu-item>
+    <c-nav-menu-item href="#">Características</c-nav-menu-item>
+    <c-nav-menu-item href="#">Precios</c-nav-menu-item>
+    <c-nav-menu-item href="#">Blog</c-nav-menu-item>
+    <c-nav-menu-item href="#">Contacto</c-nav-menu-item>
+  </c-nav-menu>
+</div>
+
+{% endblock %}

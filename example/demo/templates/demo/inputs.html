@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Input{% endblock %}
+{% block topbar_title %}Input{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Default</h2>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-input placeholder="Text input" />
+    <c-input type="email" placeholder="email@example.com" />
+    <c-input type="password" placeholder="Password" />
+    <c-input type="number" placeholder="42" />
+    <c-input type="search" placeholder="Search…" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Sizes</h2>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-input size="sm" placeholder="Small (sm)" />
+    <c-input size="md" placeholder="Medium (md)" />
+    <c-input size="lg" placeholder="Large (lg)" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Error state</h2>
+  <div style="display:flex;flex-direction:column;gap:0.5rem;max-width:24rem">
+    <c-input error="true" placeholder="Invalid value" value="wrong@" />
+    <span style="font-size:0.75rem;color:hsl(var(--destructive))">
+      Please enter a valid email address.
+    </span>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Disabled</h2>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:24rem">
+    <c-input disabled placeholder="Disabled input" />
+    <c-input disabled value="Cannot edit this" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>With label</h2>
+  <div style="display:flex;flex-direction:column;gap:1.25rem;max-width:24rem">
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label for="ex-name" style="font-size:0.8rem;font-weight:500">Full name</label>
+      <c-input id="ex-name" placeholder="Jane Doe" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label for="ex-email" style="font-size:0.8rem;font-weight:500">Email</label>
+      <c-input id="ex-email" type="email" placeholder="jane@example.com" />
+      <span style="font-size:0.72rem;color:hsl(var(--muted-foreground))">
+        We will never share your email.
+      </span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

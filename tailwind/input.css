@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens — defined as CSS custom properties so the consuming project
+  can override the palette without touching Tailwind at all.
+  Convention: HSL channels only (no hsl() wrapper), so Tailwind's
+  opacity modifier syntax works: bg-primary/50 -> hsl(var(--primary) / 0.5)
+*/
+
+@layer base {
+  :root {
+    /* Aulario - Paleta Pizarra (B/N) */
+
+    /* superficies */
+    --background:         0 0% 100%;
+    --foreground:         240 10% 3.9%;
+    --card:               0 0% 100%;
+    --card-foreground:    240 10% 3.9%;
+    --popover:            0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* acento pizarra */
+    --primary:            240 6% 18%;
+    --primary-foreground: 0 0% 98%;
+
+    /* neutros */
+    --secondary:            240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted:                240 4.8% 95.9%;
+    --muted-foreground:     240 3.8% 46.1%;
+    --accent:               240 4.8% 95.9%;
+    --accent-foreground:    240 5.9% 10%;
+
+    /* estados semanticos */
+    --destructive:            0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --warning:                38 92% 50%;
+
+    /* bordes / inputs / foco */
+    --border: 240 5.9% 90%;
+    --input:  240 5.9% 90%;
+    --ring:   240 6% 18%;
+
+    /* shape */
+    --radius: 0.5rem;
+
+    /* typography */
+    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* Dark mode - add class="dark" to <html> */
+  .dark {
+    /* superficies */
+    --background:         240 10% 3.9%;
+    --foreground:         0 0% 98%;
+    --card:               240 6% 6%;
+    --card-foreground:    0 0% 98%;
+    --popover:            240 6% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    /* acento tiza sobre pizarra */
+    --primary:            240 5% 78%;
+    --primary-foreground: 240 6% 10%;
+
+    /* neutros */
+    --secondary:            240 4% 14%;
+    --secondary-foreground: 0 0% 98%;
+    --muted:                240 4% 14%;
+    --muted-foreground:     240 5% 64.9%;
+    --accent:               240 4% 14%;
+    --accent-foreground:    0 0% 98%;
+
+    /* estados semanticos */
+    --destructive:            0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --warning:                43 96% 56%;
+
+    /* bordes / inputs / foco */
+    --border: 240 4% 16%;
+    --input:  240 4% 16%;
+    --ring:   240 5% 78%;
+  }
+
+  /* Apply token defaults globally */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  details[open] > .accordion-content {
+    animation: accordion-fade-in 0.15s ease-out;
+  }
+
+  @keyframes accordion-fade-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@layer utilities {
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(0.75rem) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toast-out {
+    from { opacity: 1; transform: translateY(0) scale(1); max-height: 120px; margin-bottom: 0.5rem; }
+    to   { opacity: 0; transform: translateY(0.5rem) scale(0.97); max-height: 0; margin-bottom: 0; padding: 0; border-width: 0; }
+  }
+
+  .toast-item {
+    animation: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    overflow: hidden;
+    transition: max-height 0.2s ease, margin 0.2s ease;
+  }
+
+  .toast-item.toast-leaving {
+    animation: toast-out 0.22s ease-in forwards;
+  }
+}
+
+@layer utilities {
+  @keyframes dialog-panel-in {
+    from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+  }
+  @keyframes dialog-panel-out {
+    from { opacity: 1; transform: scale(1)    translateY(0); }
+    to   { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  }
+  @keyframes dialog-overlay-in  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dialog-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+
+  .dialog-open [data-dialog-backdrop] { animation: dialog-overlay-in  0.15s ease-out; }
+  .dialog-open [data-dialog-panel]    { animation: dialog-panel-in    0.20s cubic-bezier(0.16,1,0.3,1); }
+  .dialog-closing [data-dialog-backdrop] { animation: dialog-overlay-out 0.15s ease-in forwards; }
+  .dialog-closing [data-dialog-panel]    { animation: dialog-panel-out  0.15s ease-in forwards; }
+}
+
+@layer utilities {
+  @keyframes dd-in {
+    from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+  }
+  @keyframes dd-out {
+    from { opacity: 1; transform: scale(1)    translateY(0); }
+    to   { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  }
+  .dd-open    [data-dd-menu] { animation: dd-in  0.13s cubic-bezier(0.16, 1, 0.3, 1); }
+  .dd-closing [data-dd-menu] { animation: dd-out 0.10s ease-in forwards; }
+}
+
+@layer utilities {
+  /* Input group — auto separator between children */
+  .input-group > * + * {
+    @apply border-l border-input;
+  }
+}
+
+@layer utilities {
+  @keyframes mb-in {
+    from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+  }
+  /* Open panel animation */
+  .mb-open [data-mb-panel]   { animation: mb-in 0.12s cubic-bezier(0.16, 1, 0.3, 1); }
+  /* Active trigger highlight */
+  .mb-open [data-mb-trigger] { background-color: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+}
+
+@layer utilities {
+  @keyframes nm-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+  .nm-open [data-nm-panel]   { animation: nm-in 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+  .nm-open [data-nm-chevron] { transform: rotate(180deg); }
+}
+
+@layer utilities {
+  @keyframes sheet-in-right  { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes sheet-in-left   { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes sheet-in-top    { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes sheet-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes sheet-out-right  { from { transform: translateX(0); } to { transform: translateX(100%); } }
+  @keyframes sheet-out-left   { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  @keyframes sheet-out-top    { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+  @keyframes sheet-out-bottom { from { transform: translateY(0); } to { transform: translateY(100%); } }
+  @keyframes sheet-backdrop-in  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheet-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+  [data-sheet-overlay]:not(.hidden) [data-sheet-backdrop] {
+    animation: sheet-backdrop-in 0.2s ease;
+  }
+  [data-sheet-overlay].sheet-closing [data-sheet-backdrop] {
+    animation: sheet-backdrop-out 0.25s ease forwards;
+  }
+
+  [data-sheet-overlay]:not(.hidden) [data-sheet-panel][data-side="right"]  { animation: sheet-in-right  0.3s cubic-bezier(0.16,1,0.3,1); }
+  [data-sheet-overlay]:not(.hidden) [data-sheet-panel][data-side="left"]   { animation: sheet-in-left   0.3s cubic-bezier(0.16,1,0.3,1); }
+  [data-sheet-overlay]:not(.hidden) [data-sheet-panel][data-side="top"]    { animation: sheet-in-top    0.3s cubic-bezier(0.16,1,0.3,1); }
+  [data-sheet-overlay]:not(.hidden) [data-sheet-panel][data-side="bottom"] { animation: sheet-in-bottom 0.3s cubic-bezier(0.16,1,0.3,1); }
+
+  .sheet-out-right  { animation: sheet-out-right  0.28s cubic-bezier(0.16,1,0.3,1) forwards !important; }
+  .sheet-out-left   { animation: sheet-out-left   0.28s cubic-bezier(0.16,1,0.3,1) forwards !important; }
+  .sheet-out-top    { animation: sheet-out-top    0.28s cubic-bezier(0.16,1,0.3,1) forwards !important; }
+  .sheet-out-bottom { animation: sheet-out-bottom 0.28s cubic-bezier(0.16,1,0.3,1) forwards !important; }
+  /* JS anchors — Tailwind scanner: sheet-closing sheet-out-right sheet-out-left sheet-out-top sheet-out-bottom */
+  /* size anchors: w-72 w-96 w-[540px] w-[720px] h-48 h-72 h-[450px] h-[600px] */
+}
+
+@layer utilities {
+  /* Sidebar width + label transitions */
+  [data-sidebar] {
+    width: 16rem;
+    transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+  }
+  [data-sidebar].sidebar-collapsed {
+    width: 3.5rem;
+  }
+  [data-sidebar] [data-sidebar-label] {
+    transition: max-width 0.2s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease;
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  [data-sidebar].sidebar-collapsed [data-sidebar-label] {
+    max-width: 0;
+    opacity: 0;
+  }
+  [data-sidebar].sidebar-collapsed [data-sidebar-badge] {
+    display: none;
+  }
+  /* JS anchors — Tailwind scanner: sidebar-collapsed */
+}
+
+@layer utilities {
+  /* Table striped rows */
+  .table-striped tbody tr:nth-child(even) {
+    background-color: hsl(var(--muted) / 0.35);
+  }
+  /* Table size: sm */
+  .table-size-sm th { padding: 0.5rem 0.75rem; font-size: 0.7rem; }
+  .table-size-sm td { padding: 0.45rem 0.75rem; font-size: 0.8rem; }
+  /* Table size: md (default — handled by component classes) */
+  .table-size-md th { padding: 0.75rem 1rem; }
+  .table-size-md td { padding: 0.7rem 1rem; }
+  /* Table size: lg */
+  .table-size-lg th { padding: 1rem 1.25rem; font-size: 0.8rem; }
+  .table-size-lg td { padding: 0.9rem 1.25rem; font-size: 0.9375rem; }
+  /* Scanner anchors: table-striped table-size-sm table-size-md table-size-lg */
+}
+
+/* ── Expand row ─────────────────────────────────────────────────────────────*/
+@layer utilities {
+  @keyframes expand-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expand-out {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-4px); }
+  }
+  [data-expand-content] {
+    animation: expand-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* ── Calendar ───────────────────────────────────────────────────────────────*/
+@layer utilities {
+  /* Celda-botón cuadrada */
+  .cal-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px;
+    position: relative;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid hsl(var(--border));
+    border-radius: 4px;
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .cal-day:hover:not(:disabled):not(.cal-day-off) {
+    border-color: hsl(var(--ring));
+  }
+
+  /* Día no cliqueable / deshabilitado */
+  .cal-day:disabled,
+  .cal-day.cal-day-off {
+    background: hsl(var(--muted) / 0.5);
+    color: hsl(var(--muted-foreground) / 0.5);
+    cursor: not-allowed;
+  }
+
+  /* Punto indicador (hereda el color del texto de la celda) */
+  .cal-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Niveles de intensidad: 1-2 warning · 3-4 destructive */
+  .cal-day.cal-heat-1 { background: hsl(var(--warning) / 0.10); color: hsl(var(--warning)); }
+  .cal-day.cal-heat-2 { background: hsl(var(--warning) / 0.18); color: hsl(var(--warning)); }
+  .cal-day.cal-heat-3 { background: hsl(var(--destructive) / 0.10); color: hsl(var(--destructive)); }
+  .cal-day.cal-heat-4 { background: hsl(var(--destructive) / 0.15); color: hsl(var(--destructive)); }
+
+  /* Hoy */
+  .cal-day.cal-today { border-color: hsl(var(--primary)); font-weight: 600; }
+
+  /* Tooltip centrado sobre la celda */
+  .cal-tip { transform: translateX(-50%); }
+}
+
+/* ── Skeleton shimmer ───────────────────────────────────────────────────────*/
+@layer utilities {
+  @keyframes skeleton-shimmer {
+    from { background-position: -200% center; }
+    to   { background-position: 200% center; }
+  }
+  [data-skeleton] {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--border)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-shimmer 1.6s ease infinite;
+  }
+}
+
+/* ── Alpine x-cloak ──────────────────────────────────────────────────────── */
+[x-cloak] { display: none !important; }
+
+/* ── HTMX indicator ──────────────────────────────────────────────────────── */
+.htmx-indicator { opacity: 0; transition: opacity 200ms ease; }
+.htmx-request .htmx-indicator,
+.htmx-indicator.htmx-request { opacity: 1; }
+
+/* ── Progress indeterminate ──────────────────────────────────────────────── */
+@keyframes progress-indeterminate {
+  0%   { left: -40%; width: 40%; }
+  60%  { left: 100%; width: 40%; }
+  100% { left: 100%; width: 40%; }
+}
+[style*="progress-indeterminate"] {
+  position: absolute;
+  animation: progress-indeterminate 1.5s ease-in-out infinite;
+}

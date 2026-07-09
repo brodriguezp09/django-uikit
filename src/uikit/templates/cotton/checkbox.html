@@ -1,0 +1,31 @@
+{% load uikit %}
+<c-vars size="md" />
+
+<label class="inline-flex items-center gap-2 cursor-pointer select-none">
+
+  <div class="relative shrink-0 {{ size|control_size }}">
+
+    <input
+      type="checkbox"
+      class="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+      {{ attrs }}
+    />
+
+    <div class="absolute inset-0 rounded border border-input bg-background
+                peer-checked:bg-primary peer-checked:border-primary
+                peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2
+                peer-disabled:opacity-50
+                transition-colors pointer-events-none"></div>
+
+    <svg class="absolute inset-0 w-full h-full p-0.5 text-primary-foreground
+                opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+
+  </div>
+
+  {% if slot %}<span class="text-sm leading-none peer-disabled:opacity-50">{{ slot }}</span>{% endif %}
+
+</label>

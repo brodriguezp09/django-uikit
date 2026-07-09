@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Combobox — UIKit Demo{% endblock %}
+{% block topbar_title %}Combobox / Autocomplete{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Basic ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Básico</h2>
+    <div class="max-w-xs">
+      <c-combobox
+        name="framework"
+        placeholder="Selecciona un framework…"
+        :options="frameworks" />
+    </div>
+  </section>
+
+  <!-- ── With preselected value ─────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Con valor preseleccionado</h2>
+    <div class="max-w-xs">
+      <c-combobox
+        name="country"
+        placeholder="Selecciona un país…"
+        value="es"
+        :options="countries" />
+    </div>
+  </section>
+
+  <!-- ── Disabled ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Disabled</h2>
+    <div class="max-w-xs">
+      <c-combobox
+        name="disabled_ex"
+        placeholder="No disponible"
+        disabled="true"
+        :options="frameworks" />
+    </div>
+  </section>
+
+  <!-- ── In a form ──────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">En formulario</h2>
+    <c-form method="post" action="#" class="max-w-sm space-y-4">
+      <c-form-field label="Framework" required="true">
+        <c-combobox name="form_framework" placeholder="Elige un framework…" :options="frameworks" />
+      </c-form-field>
+      <c-form-field label="País">
+        <c-combobox name="form_country" placeholder="Elige un país…" :options="countries" />
+      </c-form-field>
+      <c-button type="submit">Enviar</c-button>
+    </c-form>
+  </section>
+
+  <!-- ── Large list (autocomplete) ─────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Lista larga — autocomplete</h2>
+    <p class="text-sm text-muted-foreground mb-4">Escribe para filtrar entre {{ cities|length }} ciudades.</p>
+    <div class="max-w-xs">
+      <c-combobox
+        name="city"
+        placeholder="Busca una ciudad…"
+        :options="cities" />
+    </div>
+  </section>
+
+</div>
+{% endblock %}

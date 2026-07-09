@@ -1,0 +1,44 @@
+{% load uikit %}
+<c-vars text="" position="top" />
+{% uid as tid %}
+<div x-data="{show:false}"
+     class="relative inline-flex"
+     @mouseenter="show=true" @mouseleave="show=false"
+     @focusin="show=true"   @focusout="show=false"
+     {{ attrs }}>
+
+  {{ slot }}
+
+  <div x-show="show"
+       x-cloak
+       x-transition:enter="transition ease-out duration-100"
+       x-transition:enter-start="opacity-0 scale-95"
+       x-transition:enter-end="opacity-100 scale-100"
+       x-transition:leave="transition ease-in duration-75"
+       x-transition:leave-start="opacity-100 scale-100"
+       x-transition:leave-end="opacity-0 scale-95"
+       role="tooltip"
+       id="{{ tid }}-tip"
+       class="absolute z-50 px-2.5 py-1.5 rounded-md text-xs font-medium
+              bg-foreground text-background shadow-md whitespace-nowrap pointer-events-none
+              {% if position == 'top' %}bottom-full left-1/2 -translate-x-1/2 mb-2
+              {% elif position == 'bottom' %}top-full left-1/2 -translate-x-1/2 mt-2
+              {% elif position == 'left' %}right-full top-1/2 -translate-y-1/2 mr-2
+              {% elif position == 'right' %}left-full top-1/2 -translate-y-1/2 ml-2{% endif %}">
+    {{ text }}
+    {% if position == 'top' %}
+    <span class="absolute top-full left-1/2 -translate-x-1/2
+                 border-4 border-transparent border-t-foreground"></span>
+    {% elif position == 'bottom' %}
+    <span class="absolute bottom-full left-1/2 -translate-x-1/2
+                 border-4 border-transparent border-b-foreground"></span>
+    {% elif position == 'left' %}
+    <span class="absolute left-full top-1/2 -translate-y-1/2
+                 border-4 border-transparent border-l-foreground"></span>
+    {% elif position == 'right' %}
+    <span class="absolute right-full top-1/2 -translate-y-1/2
+                 border-4 border-transparent border-r-foreground"></span>
+    {% endif %}
+  </div>
+
+</div>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Pagination{% endblock %}
+{% block topbar_title %}Pagination{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Tamaños</h2>
+  <div class="demo-group">
+    <div class="demo-label">sm</div>
+    <c-pagination :page_obj="page_obj" size="sm" />
+  </div>
+  <div class="demo-group" style="margin-top:1rem">
+    <div class="demo-label">md (default)</div>
+    <c-pagination :page_obj="page_obj" />
+  </div>
+  <div class="demo-group" style="margin-top:1rem">
+    <div class="demo-label">lg</div>
+    <c-pagination :page_obj="page_obj" size="lg" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Alineación</h2>
+  <div class="demo-group">
+    <div class="demo-label">left (default)</div>
+    <c-pagination :page_obj="page_obj" />
+  </div>
+  <div class="demo-group" style="margin-top:1rem">
+    <div class="demo-label">center</div>
+    <c-pagination :page_obj="page_obj" align="center" />
+  </div>
+  <div class="demo-group" style="margin-top:1rem">
+    <div class="demo-label">right</div>
+    <c-pagination :page_obj="page_obj" align="right" />
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Con información de página (slot)</h2>
+  <c-pagination :page_obj="page_obj" align="center">
+    Mostrando página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }} — {{ page_obj.paginator.count }} resultados en total
+  </c-pagination>
+</div>
+
+<div class="demo-section">
+  <h2>Contenido paginado</h2>
+  <div style="border:1px solid hsl(var(--border)); border-radius:var(--radius); overflow:hidden; margin-bottom:1rem;">
+    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+      <thead>
+        <tr style="border-bottom:1px solid hsl(var(--border)); background:hsl(var(--muted));">
+          <th style="padding:0.6rem 1rem; text-align:left; font-weight:600;">#</th>
+          <th style="padding:0.6rem 1rem; text-align:left; font-weight:600;">Título</th>
+          <th style="padding:0.6rem 1rem; text-align:left; font-weight:600;">Categoría</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page_obj %}
+        <tr style="border-bottom:1px solid hsl(var(--border));">
+          <td style="padding:0.6rem 1rem; color:hsl(var(--muted-foreground));">{{ item.id }}</td>
+          <td style="padding:0.6rem 1rem;">{{ item.title }}</td>
+          <td style="padding:0.6rem 1rem;">
+            <span style="font-size:0.7rem;font-weight:600;padding:0.15rem 0.5rem;border-radius:9999px;background:hsl(var(--accent));color:hsl(var(--accent-foreground));">
+              {{ item.category }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <c-pagination :page_obj="page_obj" align="center">
+    Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ page_obj.paginator.count }} artículos
+  </c-pagination>
+</div>
+
+{% endblock %}

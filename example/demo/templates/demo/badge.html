@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Badge — UIKit Demo{% endblock %}
+{% block topbar_title %}Badge{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">System variants</h2>
+    <div class="flex flex-wrap gap-2">
+      <c-badge>Default</c-badge>
+      <c-badge variant="secondary">Secondary</c-badge>
+      <c-badge variant="destructive">Destructive</c-badge>
+      <c-badge variant="outline">Outline</c-badge>
+      <c-badge variant="success">Success</c-badge>
+      <c-badge variant="warning">Warning</c-badge>
+      <c-badge variant="info">Info</c-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Color palette</h2>
+    <div class="flex flex-wrap gap-2">
+      <c-badge variant="purple">Purple</c-badge>
+      <c-badge variant="violet">Violet</c-badge>
+      <c-badge variant="indigo">Indigo</c-badge>
+      <c-badge variant="sky">Sky</c-badge>
+      <c-badge variant="cyan">Cyan</c-badge>
+      <c-badge variant="teal">Teal</c-badge>
+      <c-badge variant="emerald">Emerald</c-badge>
+      <c-badge variant="lime">Lime</c-badge>
+      <c-badge variant="amber">Amber</c-badge>
+      <c-badge variant="orange">Orange</c-badge>
+      <c-badge variant="rose">Rose</c-badge>
+      <c-badge variant="pink">Pink</c-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Sizes</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <c-badge size="sm" variant="violet">Small</c-badge>
+      <c-badge size="md" variant="violet">Medium</c-badge>
+      <c-badge size="lg" variant="violet">Large</c-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">With icon</h2>
+    <div class="flex flex-wrap gap-2">
+      <c-badge variant="success">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Active
+      </c-badge>
+      <c-badge variant="warning">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Pending
+      </c-badge>
+      <c-badge variant="destructive">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Blocked
+      </c-badge>
+      <c-badge variant="sky">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Live
+      </c-badge>
+      <c-badge variant="pink">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Featured
+      </c-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">In context</h2>
+    <div class="space-y-2">
+      {% for item in items %}
+      <div class="flex items-center justify-between px-4 py-3 rounded-lg border border-border bg-card">
+        <div class="flex items-center gap-3">
+          <span class="font-medium text-sm">{{ item.name }}</span>
+          <c-badge variant="{{ item.variant }}" size="sm">{{ item.label }}</c-badge>
+        </div>
+        <span class="text-xs text-muted-foreground">{{ item.meta }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

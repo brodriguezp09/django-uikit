@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Button{% endblock %}
+{% block topbar_title %}Button{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Variants</h2>
+  <div class="demo-row">
+    <c-button>Default</c-button>
+    <c-button variant="secondary">Secondary</c-button>
+    <c-button variant="destructive">Destructive</c-button>
+    <c-button variant="outline">Outline</c-button>
+    <c-button variant="ghost">Ghost</c-button>
+    <c-button variant="link">Link</c-button>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Sizes</h2>
+  <div class="demo-row">
+    <c-button size="sm">Small</c-button>
+    <c-button size="md">Medium</c-button>
+    <c-button size="lg">Large</c-button>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>With icon</h2>
+  <div class="demo-row">
+    <c-button><c-icon.plus class="w-4 h-4" />New item</c-button>
+    <c-button variant="destructive"><c-icon.trash-2 class="w-4 h-4" />Delete</c-button>
+    <c-button variant="outline"><c-icon.copy class="w-4 h-4" />Copy</c-button>
+    <c-button variant="secondary"><c-icon.pencil class="w-4 h-4" />Edit</c-button>
+    <c-button variant="ghost"><c-icon.search class="w-4 h-4" />Search</c-button>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Loading state</h2>
+  <div class="demo-row">
+    <c-button loading="true">Saving…</c-button>
+    <c-button loading="true" variant="secondary">Processing…</c-button>
+    <c-button loading="true" variant="outline">Loading…</c-button>
+    <c-button loading="true" variant="destructive">Deleting…</c-button>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Disabled</h2>
+  <div class="demo-row">
+    <c-button disabled>Default</c-button>
+    <c-button variant="secondary" disabled>Secondary</c-button>
+    <c-button variant="outline" disabled>Outline</c-button>
+    <c-button variant="ghost" disabled>Ghost</c-button>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>As submit / link</h2>
+  <div class="demo-row">
+    <c-button type="submit">Submit form</c-button>
+    <c-button variant="link">Visit docs</c-button>
+    <c-button variant="outline" size="sm"><c-icon.external-link class="w-4 h-4" />Open</c-button>
+  </div>
+</div>
+
+{% endblock %}

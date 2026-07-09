@@ -1,0 +1,174 @@
+{% load uikit %}
+<c-vars name="" placeholder="Buscar…" value="" label_key="label" value_key="value" options="" disabled="false" clearable="true" />
+{% uid as cid %}
+<div x-data="{
+    open: false,
+    search: '',
+    selected: null,
+    selectedLabel: '',
+    options: [],
+    filtered: [],
+    activeIdx: -1,
+
+    init() {
+      const raw = '{{ options|escapejs }}';
+      try { this.options = JSON.parse(raw); } catch(e) { this.options = []; }
+      const preVal = '{{ value|escapejs }}';
+      if (preVal) {
+        const found = this.options.find(o => String(o['{{ value_key }}']) === preVal);
+        if (found) { this.selected = found; this.selectedLabel = found['{{ label_key }}']; }
+      }
+      this.filtered = this.options;
+    },
+
+    toggle() { if(!{{ disabled|lower }}) { this.open = !this.open; if(this.open) { this.$nextTick(() => this.$refs.search.focus()); } } },
+    close() { this.open = false; this.search = ''; this.filtered = this.options; this.activeIdx = -1; },
+
+    filter() {
+      const q = this.search.toLowerCase();
+      this.filtered = q ? this.options.filter(o => o['{{ label_key }}'].toLowerCase().includes(q)) : this.options;
+      this.activeIdx = -1;
+    },
+
+    select(opt) {
+      this.selected = opt;
+      this.selectedLabel = opt['{{ label_key }}'];
+      this.close();
+    },
+
+    clear() { this.selected = null; this.selectedLabel = ''; this.search = ''; this.filtered = this.options; },
+
+    navigate(dir) {
+      if (!this.open) { this.open = true; return; }
+      const len = this.filtered.length;
+      if (!len) return;
+      this.activeIdx = (this.activeIdx + dir + len) % len;
+      this.$nextTick(() => {
+        const el = this.$refs.listbox?.querySelector('[data-active]');
+        el?.scrollIntoView({ block: 'nearest' });
+      });
+    },
+
+    confirm() {
+      if (this.activeIdx >= 0 && this.filtered[this.activeIdx]) {
+        this.select(this.filtered[this.activeIdx]);
+      } else if (this.filtered.length === 1) {
+        this.select(this.filtered[0]);
+      }
+    }
+  }"
+  @keydown.escape="close()"
+  @keydown.arrow-down.prevent="navigate(1)"
+  @keydown.arrow-up.prevent="navigate(-1)"
+  @keydown.enter.prevent="open ? confirm() : toggle()"
+  @click.outside="close()"
+  class="relative w-full"
+  id="{{ cid }}">
+
+  <!-- Hidden input para Django forms -->
+  <input type="hidden"
+         name="{{ name }}"
+         :value="selected ? selected['{{ value_key }}'] : ''" />
+
+  <!-- Trigger button -->
+  <button type="button"
+          @click="toggle()"
+          :disabled="{{ disabled|lower }}"
+          :class="{{ disabled|lower }} ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'"
+          class="flex w-full items-center justify-between rounded-md border border-input
+                 bg-background px-3 py-2 text-sm shadow-sm
+                 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-0
+                 disabled:pointer-events-none"
+          aria-haspopup="listbox"
+          :aria-expanded="open">
+
+    <span :class="selectedLabel ? 'text-foreground' : 'text-muted-foreground'"
+          x-text="selectedLabel || '{{ placeholder }}'"></span>
+
+    <span class="flex items-center gap-1 ml-2 flex-shrink-0">
+      <!-- Clear button -->
+      <span x-show="selected && '{{ clearable }}' === 'true'"
+            x-cloak
+            style="display:none"
+            @click.stop="clear()"
+            class="text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </span>
+      <!-- Chevron -->
+      <span :class="open ? 'rotate-180' : ''" class="transition-transform duration-200 text-muted-foreground">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </span>
+  </button>
+
+  <!-- Dropdown -->
+  <div x-show="open"
+       x-cloak
+       style="display:none"
+       x-transition:enter="transition ease-out duration-100"
+       x-transition:enter-start="opacity-0 scale-95"
+       x-transition:enter-end="opacity-100 scale-100"
+       x-transition:leave="transition ease-in duration-75"
+       x-transition:leave-start="opacity-100 scale-100"
+       x-transition:leave-end="opacity-0 scale-95"
+       class="absolute z-50 mt-1 w-full rounded-md border border-border bg-popover shadow-lg">
+
+    <!-- Search input -->
+    <div class="p-2 border-b border-border">
+      <div class="relative">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             class="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text"
+               x-ref="search"
+               x-model="search"
+               @input="filter()"
+               placeholder="{{ placeholder }}"
+               class="w-full rounded-sm border-0 bg-transparent py-1.5 pl-8 pr-3 text-sm
+                      outline-none placeholder:text-muted-foreground" />
+      </div>
+    </div>
+
+    <!-- Options list -->
+    <ul role="listbox"
+        x-ref="listbox"
+        class="max-h-56 overflow-y-auto p-1">
+
+      <template x-for="(opt, idx) in filtered" :key="idx">
+        <li role="option"
+            :aria-selected="selected && selected['{{ value_key }}'] === opt['{{ value_key }}']"
+            :data-active="activeIdx === idx ? true : null"
+            @click="select(opt)"
+            @mouseenter="activeIdx = idx"
+            :class="{
+              'bg-accent text-accent-foreground': activeIdx === idx,
+              'bg-primary/10 text-primary font-medium': selected && selected['{{ value_key }}'] === opt['{{ value_key }}']
+            }"
+            class="relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors">
+
+          <!-- Checkmark when selected -->
+          <svg x-show="selected && selected['{{ value_key }}'] === opt['{{ value_key }}']"
+               width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               class="flex-shrink-0 text-primary">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+          <svg x-show="!(selected && selected['{{ value_key }}'] === opt['{{ value_key }}'])"
+               width="14" height="14" class="flex-shrink-0 opacity-0">
+            <path/>
+          </svg>
+
+          <span x-text="opt['{{ label_key }}']"></span>
+        </li>
+      </template>
+
+      <!-- Empty state -->
+      <li x-show="filtered.length === 0"
+          class="py-6 text-center text-sm text-muted-foreground">
+        Sin resultados
+      </li>
+    </ul>
+  </div>
+
+</div>

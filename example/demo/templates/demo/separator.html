@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Separator{% endblock %}
+{% block topbar_title %}Separator{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Horizontal (default)</h2>
+  <div style="display:flex;flex-direction:column;gap:1rem;max-width:480px;">
+    <p style="font-size:0.875rem;">Sección superior con algo de contenido de ejemplo.</p>
+    <c-separator />
+    <p style="font-size:0.875rem;">Sección inferior separada visualmente del bloque anterior.</p>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Con etiqueta centrada</h2>
+  <div style="display:flex;flex-direction:column;gap:1rem;max-width:480px;">
+    <p style="font-size:0.875rem;">Inicia sesión con tu cuenta.</p>
+    <c-separator>O continúa con</c-separator>
+    <div style="display:flex;gap:0.5rem;">
+      <c-button variant="outline" style="flex:1">Google</c-button>
+      <c-button variant="outline" style="flex:1">GitHub</c-button>
+    </div>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Vertical</h2>
+  <div style="display:flex;align-items:center;gap:1rem;height:2.5rem;">
+    <span style="font-size:0.875rem;">Inicio</span>
+    <c-separator orientation="vertical" />
+    <span style="font-size:0.875rem;">Documentación</span>
+    <c-separator orientation="vertical" />
+    <span style="font-size:0.875rem;">Blog</span>
+    <c-separator orientation="vertical" />
+    <span style="font-size:0.875rem;">GitHub</span>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>En una Card</h2>
+  <div style="max-width:380px;">
+    <c-card>
+      <c-slot name="header">
+        <c-card-title>Mi perfil</c-card-title>
+        <c-card-description>Gestiona tu información personal.</c-card-description>
+      </c-slot>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.875rem;">
+        <div><span style="font-weight:600;">Nombre:</span> Borja Rodríguez</div>
+        <div><span style="font-weight:600;">Email:</span> borja@ejemplo.com</div>
+        <c-separator />
+        <div><span style="font-weight:600;">Rol:</span> Administrador</div>
+        <div><span style="font-weight:600;">Plan:</span> Pro</div>
+      </div>
+    </c-card>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Separador semántico (decorative="false")</h2>
+  <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));margin-bottom:1rem;">Usa <code>role="separator"</code> para lectores de pantalla cuando la división tiene significado estructural.</p>
+  <div style="max-width:480px;">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:0.5rem;">Términos de servicio</h3>
+    <p style="font-size:0.875rem;">Al usar este servicio aceptas nuestras condiciones...</p>
+    <c-separator decorative="false" style="margin:1rem 0" />
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:0.5rem;">Política de privacidad</h3>
+    <p style="font-size:0.875rem;">Tus datos se tratan conforme al RGPD...</p>
+  </div>
+</div>
+
+{% endblock %}

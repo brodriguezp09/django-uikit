@@ -1,0 +1,9 @@
+{% load uikit %}
+<c-vars size="md" rows="4" placeholder="" error="false" />
+
+<textarea
+  rows="{{ rows }}"
+  placeholder="{{ placeholder }}"
+  class="{{ size|textarea_classes:error }}"
+  {{ attrs }}
+>{{ slot }}</textarea>

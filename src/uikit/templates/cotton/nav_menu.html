@@ -1,0 +1,10 @@
+<nav class="relative flex items-center gap-0.5"
+     x-data="uikitNavMenu"
+     @click="onClick($event)"
+     @mouseover="onHover($event)"
+     @mouseout="onLeave($event)"
+     @click.outside="closeAll()"
+     @keydown.escape.window="closeAll()"
+     data-nav-menu {{ attrs }}>
+  {{ slot }}
+</nav>

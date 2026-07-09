@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Toasts{% endblock %}
+{% block topbar_title %}Toasts{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Toasts — Django messages</h2>
+  <p style="font-size:0.85rem;color:hsl(var(--muted-foreground));margin-bottom:1.25rem;">
+    El componente <code>&lt;c-toasts /&gt;</code> recoge automáticamente los mensajes de
+    <code>django.contrib.messages</code> y los muestra abajo a la izquierda.
+    Añade <code>&lt;c-toasts /&gt;</code> una sola vez en tu <code>base.html</code>.
+  </p>
+
+  <div class="demo-group">
+    <div class="demo-label">Disparar toast</div>
+    <div class="demo-row">
+      <form method="post" action="{% url 'demo-toasts-add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="level" value="success">
+        <input type="hidden" name="msg" value="¡Guardado con éxito! Los cambios se han aplicado.">
+        <c-button variant="default" size="sm" type="submit">Success</c-button>
+      </form>
+      <form method="post" action="{% url 'demo-toasts-add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="level" value="error">
+        <input type="hidden" name="msg" value="Error al procesar la solicitud. Inténtalo de nuevo.">
+        <c-button variant="destructive" size="sm" type="submit">Error</c-button>
+      </form>
+      <form method="post" action="{% url 'demo-toasts-add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="msg" value="Esta acción no se puede deshacer. Revisa los datos.">
+        <input type="hidden" name="level" value="warning">
+        <c-button variant="outline" size="sm" type="submit">Warning</c-button>
+      </form>
+      <form method="post" action="{% url 'demo-toasts-add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="level" value="info">
+        <input type="hidden" name="msg" value="Nueva versión disponible. Actualiza para obtener las últimas mejoras.">
+        <c-button variant="outline" size="sm" type="submit">Info</c-button>
+      </form>
+      <form method="post" action="{% url 'demo-toasts-add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="level" value="multi">
+        <input type="hidden" name="msg" value="">
+        <c-button variant="secondary" size="sm" type="submit">Varios a la vez</c-button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Cómo usarlo</h2>
+  <div style="font-size:0.82rem;line-height:1.7;color:hsl(var(--muted-foreground));">
+    <p><strong style="color:hsl(var(--foreground));">1. En tu base.html</strong>, añade <code>&lt;c-toasts /&gt;</code> justo antes del <code>&lt;/body&gt;</code>.</p>
+    <br>
+    <p><strong style="color:hsl(var(--foreground));">2. En tus views</strong>, usa el framework de mensajes de Django normalmente:</p>
+    <pre style="margin-top:0.5rem;padding:0.75rem;background:hsl(var(--muted));border-radius:var(--radius);font-size:0.8rem;overflow-x:auto;">from django.contrib import messages
+
+messages.success(request, "Guardado correctamente.")
+messages.error(request, "Algo salió mal.")
+messages.warning(request, "Cuidado con esto.")
+messages.info(request, "FYI: hay una actualización.")</pre>
+    <br>
+    <p>Los toasts aparecen solos, se descartan tras ~4.5 s o con el botón ×.</p>
+  </div>
+</div>
+
+{% endblock %}

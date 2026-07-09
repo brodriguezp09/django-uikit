@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>django-uikit — Component demo</title>
+  <link rel="stylesheet" href="{% static 'uikit/css/uikit.css' %}">
+  <style>
+    /* Only used in this demo page — not part of the component library */
+    .demo-section { margin-bottom: 3rem; }
+    .demo-row     { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+    .demo-label   { font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 1.5rem; margin-bottom: 0.25rem; }
+  </style>
+</head>
+
+<body class="bg-background text-foreground p-10 max-w-4xl mx-auto">
+
+  <header style="margin-bottom:3rem">
+    <h1 style="font-size:1.875rem;font-weight:700;margin-bottom:0.5rem">django-uikit</h1>
+    <p style="color:hsl(var(--muted-foreground))">
+      Shadcn-style components for Django — precompiled Tailwind, no Node required.
+    </p>
+  </header>
+
+  {# ── Buttons ────────────────────────────────────────────────────────────── #}
+  <section class="demo-section">
+    <h2 style="font-size:1.25rem;font-weight:600;border-bottom:1px solid hsl(var(--border));padding-bottom:0.5rem">
+      Button
+    </h2>
+
+    <p class="demo-label">Variants</p>
+    <div class="demo-row">
+      <c-button>Default</c-button>
+      <c-button variant="secondary">Secondary</c-button>
+      <c-button variant="destructive">Destructive</c-button>
+      <c-button variant="outline">Outline</c-button>
+      <c-button variant="ghost">Ghost</c-button>
+      <c-button variant="link">Link</c-button>
+    </div>
+
+    <p class="demo-label">Sizes</p>
+    <div class="demo-row">
+      <c-button size="sm">Small</c-button>
+      <c-button size="md">Medium</c-button>
+      <c-button size="lg">Large</c-button>
+    </div>
+
+    <p class="demo-label">With icon</p>
+    <div class="demo-row">
+      <c-button>
+        <c-icon.plus class="w-4 h-4" />
+        New item
+      </c-button>
+      <c-button variant="destructive">
+        <c-icon.trash-2 class="w-4 h-4" />
+        Delete
+      </c-button>
+      <c-button variant="outline">
+        <c-icon.copy class="w-4 h-4" />
+        Copy
+      </c-button>
+    </div>
+
+    <p class="demo-label">Loading state</p>
+    <div class="demo-row">
+      <c-button loading="true">Saving…</c-button>
+      <c-button loading="true" variant="secondary">Processing…</c-button>
+      <c-button loading="true" variant="outline">Loading…</c-button>
+    </div>
+
+    <p class="demo-label">Disabled</p>
+    <div class="demo-row">
+      <c-button disabled>Disabled</c-button>
+      <c-button variant="outline" disabled>Disabled outline</c-button>
+    </div>
+  </section>
+
+  {# ── Icons ──────────────────────────────────────────────────────────────── #}
+  <section class="demo-section">
+    <h2 style="font-size:1.25rem;font-weight:600;border-bottom:1px solid hsl(var(--border));padding-bottom:0.5rem">
+      Icons  <span style="font-weight:400;font-size:0.875rem;color:hsl(var(--muted-foreground))">— Lucide (ISC)</span>
+    </h2>
+
+    <p class="demo-label">Size via w-* h-*, colour via text-*</p>
+    <div class="demo-row" style="flex-wrap:wrap">
+      <c-icon.check class="w-5 h-5 text-primary" />
+      <c-icon.check-circle class="w-5 h-5 text-primary" />
+      <c-icon.x class="w-5 h-5 text-destructive" />
+      <c-icon.x-circle class="w-5 h-5 text-destructive" />
+      <c-icon.alert-circle class="w-5 h-5 text-destructive" />
+      <c-icon.info class="w-5 h-5 text-primary" />
+      <c-icon.loader-2 class="w-5 h-5 animate-spin text-muted-foreground" />
+      <c-icon.search class="w-5 h-5" />
+      <c-icon.plus class="w-5 h-5" />
+      <c-icon.minus class="w-5 h-5" />
+      <c-icon.trash-2 class="w-5 h-5" />
+      <c-icon.pencil class="w-5 h-5" />
+      <c-icon.copy class="w-5 h-5" />
+      <c-icon.external-link class="w-5 h-5" />
+      <c-icon.eye class="w-5 h-5" />
+      <c-icon.eye-off class="w-5 h-5" />
+      <c-icon.upload class="w-5 h-5" />
+      <c-icon.file class="w-5 h-5" />
+      <c-icon.file-text class="w-5 h-5" />
+      <c-icon.chevron-down class="w-5 h-5" />
+      <c-icon.chevron-up class="w-5 h-5" />
+      <c-icon.chevron-left class="w-5 h-5" />
+      <c-icon.chevron-right class="w-5 h-5" />
+      <c-icon.menu class="w-5 h-5" />
+      <c-icon.more-horizontal class="w-5 h-5" />
+      <c-icon.more-vertical class="w-5 h-5" />
+      <c-icon.user class="w-5 h-5" />
+      <c-icon.log-out class="w-5 h-5" />
+      <c-icon.settings class="w-5 h-5" />
+    </div>
+  </section>
+
+  {# ── Dark mode toggle (Alpine-free, pure JS for the demo) ───────────────── #}
+  <footer style="margin-top:4rem;padding-top:1rem;border-top:1px solid hsl(var(--border));display:flex;gap:1rem;align-items:center">
+    <c-button variant="outline" size="sm" onclick="document.documentElement.classList.toggle('dark')">
+      Toggle dark mode
+    </c-button>
+    <span style="font-size:0.75rem;color:hsl(var(--muted-foreground))">
+      Adds/removes <code>.dark</code> on &lt;html&gt;
+    </span>
+  </footer>
+
+</body>
+</html>

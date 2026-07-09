@@ -1,0 +1,9 @@
+{% load uikit %}
+<c-vars type="text" size="md" placeholder="" error="false" />
+
+<input
+  type="{{ type }}"
+  placeholder="{{ placeholder }}"
+  class="{{ size|input_classes:error }}"
+  {{ attrs }}
+/>

@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Popover — UIKit Demo{% endblock %}
+{% block topbar_title %}Popover{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Positions ──────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Posiciones</h2>
+    <div class="flex flex-wrap items-center justify-center gap-6 py-12">
+
+      <c-popover position="top" align="center">
+        <c-button variant="outline">Top</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm">
+            <p class="font-medium mb-1">Popover superior</p>
+            <p class="text-muted-foreground text-xs">Aparece encima del trigger.</p>
+          </div>
+        </c-slot>
+      </c-popover>
+
+      <c-popover position="bottom" align="center">
+        <c-button variant="outline">Bottom</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm">
+            <p class="font-medium mb-1">Popover inferior</p>
+            <p class="text-muted-foreground text-xs">Aparece debajo del trigger.</p>
+          </div>
+        </c-slot>
+      </c-popover>
+
+      <c-popover position="left">
+        <c-button variant="outline">Left</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm">
+            <p class="font-medium mb-1">Popover izquierda</p>
+            <p class="text-muted-foreground text-xs">Aparece a la izquierda.</p>
+          </div>
+        </c-slot>
+      </c-popover>
+
+      <c-popover position="right">
+        <c-button variant="outline">Right</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm">
+            <p class="font-medium mb-1">Popover derecha</p>
+            <p class="text-muted-foreground text-xs">Aparece a la derecha.</p>
+          </div>
+        </c-slot>
+      </c-popover>
+
+    </div>
+  </section>
+
+  <!-- ── Alignment ──────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Alineación</h2>
+    <div class="flex flex-wrap gap-4">
+
+      <c-popover position="bottom" align="start">
+        <c-button variant="outline">Align start</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm text-muted-foreground">Alineado al inicio</div>
+        </c-slot>
+      </c-popover>
+
+      <c-popover position="bottom" align="center">
+        <c-button variant="outline">Align center</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm text-muted-foreground">Alineado al centro</div>
+        </c-slot>
+      </c-popover>
+
+      <c-popover position="bottom" align="end">
+        <c-button variant="outline">Align end</c-button>
+        <c-slot name="content">
+          <div class="p-3 text-sm text-muted-foreground">Alineado al final</div>
+        </c-slot>
+      </c-popover>
+
+    </div>
+  </section>
+
+  <!-- ── Rich content ───────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Contenido rico</h2>
+    <div class="flex flex-wrap gap-4">
+
+      <!-- User card -->
+      <c-popover position="bottom" width="sm">
+        <c-avatar alt="Borja Rodríguez" src="https://i.pravatar.cc/150?img=1" size="md" status="online" />
+        <c-slot name="content">
+          <div class="p-4">
+            <div class="flex items-center gap-3 mb-3">
+              <c-avatar alt="Borja Rodríguez" src="https://i.pravatar.cc/150?img=1" size="lg" />
+              <div>
+                <p class="font-semibold text-sm">Borja Rodríguez</p>
+                <p class="text-xs text-muted-foreground">borja@acme.com</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-border">
+              <c-button size="sm" class="flex-1">Ver perfil</c-button>
+              <c-button size="sm" variant="outline" class="flex-1">Mensaje</c-button>
+            </div>
+          </div>
+        </c-slot>
+      </c-popover>
+
+      <!-- Filter panel -->
+      <c-popover position="bottom" align="start" width="md">
+        <c-button variant="outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtros
+        </c-button>
+        <c-slot name="content">
+          <div class="p-4 space-y-4">
+            <p class="text-sm font-semibold">Filtrar resultados</p>
+            <div class="space-y-2">
+              <label class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Estado</label>
+              <div class="space-y-1.5">
+                {% for s in filter_states %}
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" {% if s.checked %}checked{% endif %} class="rounded border-input" />
+                  <span class="text-sm">{{ s.label }}</span>
+                </label>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-medium text-muted-foreground uppercase tracking-wide">Rango de fechas</label>
+              <c-input type="date" class="w-full" />
+            </div>
+            <div class="flex gap-2 pt-1 border-t border-border">
+              <c-button size="sm" class="flex-1">Aplicar</c-button>
+              <c-button size="sm" variant="ghost" class="flex-1">Limpiar</c-button>
+            </div>
+          </div>
+        </c-slot>
+      </c-popover>
+
+      <!-- Color picker -->
+      <c-popover position="bottom" width="xs">
+        <c-button variant="outline">
+          <span class="inline-block w-3 h-3 rounded-full bg-primary mr-1"></span>
+          Color
+        </c-button>
+        <c-slot name="content">
+          <div class="p-3">
+            <p class="text-xs font-medium text-muted-foreground mb-2">Elige un color</p>
+            <div class="grid grid-cols-5 gap-1.5">
+              {% for color in colors %}
+              <button class="w-7 h-7 rounded-full border-2 border-transparent hover:border-foreground/20 transition-colors"
+                      style="background-color: {{ color.hex }}"
+                      title="{{ color.name }}"></button>
+              {% endfor %}
+            </div>
+          </div>
+        </c-slot>
+      </c-popover>
+
+    </div>
+  </section>
+
+  <!-- ── Help / info popover ────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Info / ayuda contextual</h2>
+    <div class="max-w-sm rounded-lg border border-border bg-card p-4 space-y-3">
+
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium">Plan actual</label>
+        <c-popover position="right" width="sm">
+          <button type="button" class="text-muted-foreground hover:text-foreground transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <c-slot name="content">
+            <div class="p-3 text-sm space-y-1.5">
+              <p class="font-medium">Plan Pro</p>
+              <p class="text-muted-foreground text-xs">Incluye acceso a todas las funcionalidades premium, soporte prioritario y hasta 50 usuarios.</p>
+              <a href="#" class="text-xs text-primary hover:underline">Ver comparativa de planes →</a>
+            </div>
+          </c-slot>
+        </c-popover>
+      </div>
+      <c-badge variant="purple">Pro</c-badge>
+
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium">Almacenamiento</label>
+        <c-popover position="right" width="sm">
+          <button type="button" class="text-muted-foreground hover:text-foreground transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <c-slot name="content">
+            <div class="p-3 text-sm">
+              <p class="font-medium mb-1">¿Cómo se calcula?</p>
+              <p class="text-muted-foreground text-xs">Se cuentan todos los archivos subidos, bases de datos y backups automáticos de los últimos 30 días.</p>
+            </div>
+          </c-slot>
+        </c-popover>
+      </div>
+      <c-progress value="68" show_value="true" label="" />
+
+    </div>
+  </section>
+
+</div>
+{% endblock %}

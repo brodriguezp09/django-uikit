@@ -1,0 +1,18 @@
+<c-vars tab="" disabled="false" />
+<button type="button" role="tab"
+        @click="if('{{ disabled }}'!=='true') active='{{ tab }}'"
+        :aria-selected="active==='{{ tab }}'"
+        {% if disabled == "true" %}disabled aria-disabled="true"{% endif %}
+        class="inline-flex items-center gap-1.5 text-sm font-medium transition-colors select-none
+               disabled:pointer-events-none disabled:opacity-40"
+        :class="{
+          'px-4 py-2.5 border-b-2 -mb-px border-primary text-foreground':                      variant==='line' && active==='{{ tab }}',
+          'px-4 py-2.5 border-b-2 -mb-px border-transparent text-muted-foreground hover:text-foreground hover:border-border': variant==='line' && active!=='{{ tab }}',
+          'px-3 py-1.5 rounded-md bg-background text-foreground shadow-sm':                     variant==='pills' && active==='{{ tab }}',
+          'px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground':                 variant==='pills' && active!=='{{ tab }}',
+          'px-4 py-2 border border-border border-b-background -mb-px rounded-t-md bg-background text-foreground z-10 relative': variant==='boxed' && active==='{{ tab }}',
+          'px-4 py-2 border border-transparent text-muted-foreground hover:text-foreground rounded-t-md': variant==='boxed' && active!=='{{ tab }}'
+        }"
+        {{ attrs }}>
+  {{ slot }}
+</button>

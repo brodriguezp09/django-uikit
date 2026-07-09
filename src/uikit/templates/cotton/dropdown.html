@@ -1,0 +1,21 @@
+<c-vars align="start" />
+
+<div class="relative inline-block"
+     x-data="uikitDropdown"
+     :class="rootClasses()"
+     @click.outside="hide()"
+     @keydown.escape.window="hide()"
+     data-dropdown>
+
+  <div @click="toggle()" class="contents">{{ trigger }}</div>
+
+  <div x-ref="menu"
+       x-cloak
+       :class="state === 'closed' && 'hidden'"
+       @click="onMenuClick($event)"
+       class="absolute z-50 bg-card border border-border rounded-md shadow-md p-1 min-w-[8rem]
+              {% if align == 'end' %}right-0{% elif align == 'center' %}left-1/2 -translate-x-1/2{% else %}left-0{% endif %}"
+       data-dd-menu>
+    {{ slot }}
+  </div>
+</div>

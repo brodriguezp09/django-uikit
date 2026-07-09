@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Switch — UIKit Demo{% endblock %}
+{% block topbar_title %}Switch / Toggle{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Sizes ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Sizes</h2>
+    <div class="flex items-center gap-6">
+      <c-switch size="sm" label="Small" />
+      <c-switch size="md" label="Medium" />
+      <c-switch size="lg" label="Large" />
+    </div>
+  </section>
+
+  <!-- ── States ─────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">States</h2>
+    <div class="flex flex-wrap items-center gap-6">
+      <c-switch label="Off (default)" />
+      <c-switch label="On" checked="true" />
+      <c-switch label="Disabled off" disabled="true" />
+      <c-switch label="Disabled on"  disabled="true" checked="true" />
+    </div>
+  </section>
+
+  <!-- ── Colors ─────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Colors</h2>
+    <div class="flex flex-wrap items-center gap-6">
+      <c-switch color="primary"     label="Primary"     checked="true" />
+      <c-switch color="destructive" label="Destructive" checked="true" />
+      <c-switch color="emerald-500" label="Emerald"     checked="true" />
+      <c-switch color="amber-500"   label="Amber"       checked="true" />
+      <c-switch color="sky-500"     label="Sky"         checked="true" />
+      <c-switch color="violet-500"  label="Violet"      checked="true" />
+    </div>
+  </section>
+
+  <!-- ── Settings panel pattern ─────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Patrón: panel de ajustes</h2>
+    <div class="rounded-lg border border-border bg-card divide-y divide-border">
+
+      <div class="flex items-center justify-between px-4 py-3">
+        <div>
+          <p class="text-sm font-medium">Notificaciones por email</p>
+          <p class="text-xs text-muted-foreground">Recibe un resumen diario de actividad</p>
+        </div>
+        <c-switch checked="true" name="email_notifications" />
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-3">
+        <div>
+          <p class="text-sm font-medium">Modo oscuro automático</p>
+          <p class="text-xs text-muted-foreground">Sigue las preferencias del sistema</p>
+        </div>
+        <c-switch name="dark_mode_auto" />
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-3">
+        <div>
+          <p class="text-sm font-medium">Autenticación en dos pasos</p>
+          <p class="text-xs text-muted-foreground">Añade seguridad extra a tu cuenta</p>
+        </div>
+        <c-switch checked="true" name="two_factor" />
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-3 opacity-50">
+        <div>
+          <p class="text-sm font-medium">Acceso de invitados</p>
+          <p class="text-xs text-muted-foreground">No disponible en tu plan actual</p>
+        </div>
+        <c-switch disabled="true" name="guest_access" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── In a Django form ───────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">En formulario Django</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      El switch incluye un <code class="bg-muted px-1 py-0.5 rounded text-xs">&lt;input type="hidden"&gt;</code>
+      que envía el <code class="bg-muted px-1 py-0.5 rounded text-xs">value</code> cuando está activo, o vacío cuando está inactivo.
+    </p>
+    <c-form method="post" action="#">
+      <div class="space-y-4 max-w-sm">
+        <c-form-field label="Términos y condiciones" required="true">
+          <c-switch name="terms" value="accepted" label="Acepto los términos de uso" />
+        </c-form-field>
+        <c-form-field label="Newsletter">
+          <c-switch name="newsletter" value="yes" checked="true" label="Quiero recibir novedades" />
+        </c-form-field>
+        <c-button type="submit">Guardar preferencias</c-button>
+      </div>
+    </c-form>
+  </section>
+
+  <!-- ── Reactive example ───────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Reactivo con Alpine</h2>
+    <div x-data="{wifi: true, bt: false, airplane: false}" class="space-y-3">
+      <div class="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
+        <span class="text-sm font-medium">Wi-Fi</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <span class="relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent
+                       transition-colors duration-200 cursor-pointer"
+                :class="wifi ? 'bg-primary' : 'bg-muted-foreground/30'"
+                @click="wifi=!wifi; if(wifi) airplane=false">
+            <span class="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200"
+                  :class="wifi ? 'translate-x-4' : 'translate-x-0'"></span>
+          </span>
+        </label>
+      </div>
+      <div class="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
+        <span class="text-sm font-medium">Bluetooth</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <span class="relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent
+                       transition-colors duration-200 cursor-pointer"
+                :class="bt ? 'bg-primary' : 'bg-muted-foreground/30'"
+                @click="bt=!bt; if(bt) airplane=false">
+            <span class="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200"
+                  :class="bt ? 'translate-x-4' : 'translate-x-0'"></span>
+          </span>
+        </label>
+      </div>
+      <div class="flex items-center justify-between p-3 rounded-lg border border-border bg-card"
+           :class="airplane ? 'border-amber-300 bg-amber-50 dark:bg-amber-950/20' : ''">
+        <div>
+          <span class="text-sm font-medium">Modo avión</span>
+          <p class="text-xs text-muted-foreground" x-show="airplane">Desactiva Wi-Fi y Bluetooth</p>
+        </div>
+        <label class="inline-flex items-center cursor-pointer">
+          <span class="relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent
+                       transition-colors duration-200 cursor-pointer"
+                :class="airplane ? 'bg-amber-500' : 'bg-muted-foreground/30'"
+                @click="airplane=!airplane; if(airplane){ wifi=false; bt=false }">
+            <span class="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200"
+                  :class="airplane ? 'translate-x-4' : 'translate-x-0'"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

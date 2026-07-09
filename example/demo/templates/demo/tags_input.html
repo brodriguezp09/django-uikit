@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Tags Input — UIKit Demo{% endblock %}
+{% block topbar_title %}Tags Input{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Basic ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Básico</h2>
+    <div class="max-w-sm">
+      <c-tags-input name="tags" placeholder="Añadir etiqueta…" />
+    </div>
+  </section>
+
+  <!-- ── With preloaded values ──────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Con valores iniciales</h2>
+    <div class="max-w-sm">
+      <c-tags-input name="techs" value="Python,Django,Tailwind" placeholder="Añadir tecnología…" />
+    </div>
+  </section>
+
+  <!-- ── Max tags ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Máximo de etiquetas</h2>
+    <div class="max-w-sm">
+      <c-tags-input name="limited" max="3" placeholder="Máximo 3 etiquetas…" />
+    </div>
+  </section>
+
+  <!-- ── Disabled ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Disabled</h2>
+    <div class="max-w-sm">
+      <c-tags-input name="disabled_tags" value="React,Vue,Angular" disabled="true" />
+    </div>
+  </section>
+
+  <!-- ── In a form ──────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">En formulario</h2>
+    <c-form method="post" action="#" class="max-w-sm space-y-4">
+      <c-form-field label="Habilidades" hint="Añade las tecnologías que dominas">
+        <c-tags-input name="skills" placeholder="Python, Docker, SQL…" />
+      </c-form-field>
+      <c-form-field label="Categorías" hint="Máximo 5 categorías" required="true">
+        <c-tags-input name="categories" max="5" placeholder="Añadir categoría…" />
+      </c-form-field>
+      <c-button type="submit">Guardar perfil</c-button>
+    </c-form>
+  </section>
+
+  <!-- ── Use cases ──────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Casos de uso</h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+      <div class="rounded-lg border border-border bg-card p-4 space-y-2">
+        <p class="text-sm font-medium">Destinatarios de email</p>
+        <c-tags-input name="recipients" placeholder="nombre@email.com" />
+      </div>
+
+      <div class="rounded-lg border border-border bg-card p-4 space-y-2">
+        <p class="text-sm font-medium">Filtros de búsqueda</p>
+        <c-tags-input name="filters" value="activo,verified" placeholder="Añadir filtro…" />
+      </div>
+
+      <div class="rounded-lg border border-border bg-card p-4 space-y-2">
+        <p class="text-sm font-medium">Tags de artículo</p>
+        <c-tags-input name="article_tags" value="django,python,tutorial" max="10" placeholder="Añadir tag…" />
+      </div>
+
+      <div class="rounded-lg border border-border bg-card p-4 space-y-2">
+        <p class="text-sm font-medium">Permisos de rol</p>
+        <c-tags-input name="permissions" value="read,write" max="5" placeholder="Añadir permiso…" />
+      </div>
+
+    </div>
+  </section>
+
+</div>
+{% endblock %}

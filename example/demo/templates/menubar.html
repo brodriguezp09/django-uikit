@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Menubar{% endblock %}
+{% block topbar_title %}Menubar{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Editor</h2>
+  <c-menubar>
+
+    <c-menubar-menu label="Archivo">
+      <c-menubar-item>
+        Nuevo
+        <c-menubar-shortcut>⌘N</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Abrir...
+        <c-menubar-shortcut>⌘O</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-label>Recientes</c-menubar-label>
+      <c-menubar-item href="#">proyecto-web.html</c-menubar-item>
+      <c-menubar-item href="#">estilos.css</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>
+        Guardar
+        <c-menubar-shortcut>⌘S</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Guardar como...
+        <c-menubar-shortcut>⇧⌘S</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item variant="destructive">Salir</c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Editar">
+      <c-menubar-item>
+        Deshacer
+        <c-menubar-shortcut>⌘Z</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Rehacer
+        <c-menubar-shortcut>⌘Y</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>
+        Cortar
+        <c-menubar-shortcut>⌘X</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Copiar
+        <c-menubar-shortcut>⌘C</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Pegar
+        <c-menubar-shortcut>⌘V</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>
+        Seleccionar todo
+        <c-menubar-shortcut>⌘A</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item disabled="true">
+        Buscar y reemplazar
+        <c-menubar-shortcut>⌘H</c-menubar-shortcut>
+      </c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Ver">
+      <c-menubar-label>Apariencia</c-menubar-label>
+      <c-menubar-item checked="true">Barra lateral</c-menubar-item>
+      <c-menubar-item checked="true">Barra de estado</c-menubar-item>
+      <c-menubar-item>Panel de actividad</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-label>Disposición</c-menubar-label>
+      <c-menubar-item checked="true">Pantalla completa</c-menubar-item>
+      <c-menubar-item>Vista dividida</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>
+        Acercar
+        <c-menubar-shortcut>⌘+</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Alejar
+        <c-menubar-shortcut>⌘-</c-menubar-shortcut>
+      </c-menubar-item>
+      <c-menubar-item>
+        Restablecer zoom
+        <c-menubar-shortcut>⌘0</c-menubar-shortcut>
+      </c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Formato">
+      <c-menubar-label>Texto</c-menubar-label>
+      <c-menubar-item>Negrita <c-menubar-shortcut>⌘B</c-menubar-shortcut></c-menubar-item>
+      <c-menubar-item>Cursiva <c-menubar-shortcut>⌘I</c-menubar-shortcut></c-menubar-item>
+      <c-menubar-item>Subrayado <c-menubar-shortcut>⌘U</c-menubar-shortcut></c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-label>Alineación</c-menubar-label>
+      <c-menubar-item checked="true">Izquierda</c-menubar-item>
+      <c-menubar-item>Centro</c-menubar-item>
+      <c-menubar-item>Derecha</c-menubar-item>
+      <c-menubar-item>Justificado</c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Ayuda">
+      <c-menubar-item href="#">Documentación</c-menubar-item>
+      <c-menubar-item href="#">Atajos de teclado</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item href="#">Comunidad</c-menubar-item>
+      <c-menubar-item href="#">Reportar problema</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>Acerca de</c-menubar-item>
+    </c-menubar-menu>
+
+  </c-menubar>
+</div>
+
+<div class="demo-section">
+  <h2>Menú simple (navegación)</h2>
+  <c-menubar>
+
+    <c-menubar-menu label="Proyecto">
+      <c-menubar-item href="#">Resumen</c-menubar-item>
+      <c-menubar-item href="#">Issues</c-menubar-item>
+      <c-menubar-item href="#">Pull requests</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item href="#">Configuración</c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Equipo">
+      <c-menubar-item href="#">Miembros</c-menubar-item>
+      <c-menubar-item href="#">Permisos</c-menubar-item>
+      <c-menubar-separator />
+      <c-menubar-item>Invitar</c-menubar-item>
+    </c-menubar-menu>
+
+    <c-menubar-menu label="Cuenta" disabled="true">
+      <c-menubar-item>Perfil</c-menubar-item>
+    </c-menubar-menu>
+
+  </c-menubar>
+</div>
+
+{% endblock %}

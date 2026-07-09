@@ -1,0 +1,28 @@
+{% load uikit %}
+<c-vars columns="1" />
+{% if form.non_field_errors %}
+<div class="rounded-md bg-destructive/10 border border-destructive/30 px-4 py-3 mb-4 text-sm text-destructive space-y-1">
+  {% for error in form.non_field_errors %}
+  <p>{{ error }}</p>
+  {% endfor %}
+</div>
+{% endif %}
+<div class="grid gap-4
+  {% if columns == '2' %}sm:grid-cols-2
+  {% elif columns == '3' %}sm:grid-cols-3
+  {% endif %}">
+  {% for field in form %}
+    {% if field.is_hidden %}
+      {{ field }}
+    {% else %}
+    <c-form-field
+      label="{{ field.label }}"
+      hint="{{ field.help_text }}"
+      error="{% if field.errors %}{{ field.errors.0 }}{% endif %}"
+      required="{% if field.field.required %}true{% else %}false{% endif %}"
+      for="{{ field.id_for_label }}">
+      {{ field|render_widget }}
+    </c-form-field>
+    {% endif %}
+  {% endfor %}
+</div>

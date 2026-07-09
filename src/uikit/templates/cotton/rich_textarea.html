@@ -1,0 +1,9 @@
+{% load uikit static %}
+<c-vars toolbar="standard" height="300" />
+{% uid as editor_id %}
+
+<textarea
+  id="{{ editor_id }}"
+  x-data="uikitRichTextarea({toolbar: '{{ toolbar }}', height: {{ height }}, baseUrl: '{% static 'uikit/js/vendor/tinymce' %}'})"
+  {{ attrs }}
+>{{ slot }}</textarea>

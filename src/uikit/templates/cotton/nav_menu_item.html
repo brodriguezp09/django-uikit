@@ -1,0 +1,29 @@
+<c-vars href="" width="auto" />
+
+{% if href %}
+  {# Simple navigation link — no dropdown #}
+  <a href="{{ href }}"
+     class="inline-flex h-9 items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground outline-none select-none"
+     {{ attrs }}>{{ slot }}</a>
+{% else %}
+  {# Trigger + dropdown panel #}
+  <div class="relative" data-nm-item>
+    <button type="button"
+            class="inline-flex h-9 items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground outline-none select-none"
+            data-nm-trigger>
+      {{ trigger }}
+      <svg data-nm-chevron
+           class="h-3 w-3 shrink-0 opacity-60 transition-transform duration-200"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+
+    <div class="absolute left-0 top-full z-50 hidden mt-1 bg-card border border-border rounded-md shadow-md p-1
+                {% if width == 'sm' %}min-w-[180px]{% elif width == 'lg' %}min-w-[400px]{% elif width == 'xl' %}min-w-[560px]{% else %}min-w-[240px]{% endif %}"
+         data-nm-panel>
+      {{ slot }}
+    </div>
+  </div>
+{% endif %}

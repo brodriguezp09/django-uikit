@@ -1,0 +1,4 @@
+<c-vars selected="false" />
+<tr class="transition-colors hover:bg-muted/30 {% if selected == 'true' %}bg-primary/5{% endif %}"
+    {% if selected == 'true' %}data-state="selected"{% endif %}
+    {{ attrs }}>{{ slot }}</tr>

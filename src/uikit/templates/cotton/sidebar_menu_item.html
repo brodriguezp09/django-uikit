@@ -1,0 +1,17 @@
+<c-vars href="#" label="" active="false" badge="" />
+<li>
+  <a href="{{ href }}"
+     class="relative flex items-center gap-3 rounded-md px-2 py-2 text-sm font-medium transition-colors overflow-hidden whitespace-nowrap
+            {% if active == 'true' %}bg-accent text-accent-foreground{% else %}text-foreground hover:bg-accent hover:text-accent-foreground{% endif %}"
+     {% if active == 'true' %}aria-current="page"{% endif %}
+     title="{{ label }}"
+     {{ attrs }}>
+    <span class="shrink-0 flex items-center justify-center w-4 h-4">{{ icon }}</span>
+    <span class="flex-1 truncate transition-[max-width,opacity] duration-200" data-sidebar-label>{{ label }}</span>
+    {% if badge %}
+    <span class="ml-auto shrink-0 min-w-5 h-5 px-1 rounded-full bg-primary text-primary-foreground
+                 text-xs flex items-center justify-center font-medium leading-none"
+          data-sidebar-badge>{{ badge }}</span>
+    {% endif %}
+  </a>
+</li>

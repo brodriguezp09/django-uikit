@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Dropdown Menu{% endblock %}
+{% block topbar_title %}Dropdown Menu{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Básico</h2>
+  <div class="demo-row">
+
+    <c-dropdown>
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">
+          Opciones
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Perfil</c-dropdown-item>
+      <c-dropdown-item href="#">Configuración</c-dropdown-item>
+      <c-dropdown-item href="#">Ayuda</c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive">Cerrar sesión</c-dropdown-item>
+    </c-dropdown>
+
+    <c-dropdown>
+      <c-slot name="trigger">
+        <c-button size="sm">
+          Acciones
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Duplicar</c-dropdown-item>
+      <c-dropdown-item href="#">Exportar</c-dropdown-item>
+      <c-dropdown-item href="#">Compartir</c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive">Eliminar</c-dropdown-item>
+    </c-dropdown>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Con etiquetas de grupo</h2>
+  <div class="demo-row">
+
+    <c-dropdown>
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">
+          Mi cuenta
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </c-button>
+      </c-slot>
+      <c-dropdown-label>Mi cuenta</c-dropdown-label>
+      <c-dropdown-item href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        Perfil
+      </c-dropdown-item>
+      <c-dropdown-item href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        Configuración
+      </c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-label>Equipo</c-dropdown-label>
+      <c-dropdown-item href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Miembros
+      </c-dropdown-item>
+      <c-dropdown-item href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        Invitar
+      </c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        Cerrar sesión
+      </c-dropdown-item>
+    </c-dropdown>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Alineación</h2>
+  <div class="demo-row" style="justify-content: space-between; width: 100%; max-width: 500px;">
+
+    <c-dropdown align="start">
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">Alineado izquierda ↓</c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Elemento 1</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 2</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 3</c-dropdown-item>
+    </c-dropdown>
+
+    <c-dropdown align="center">
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">Centrado ↓</c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Elemento 1</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 2</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 3</c-dropdown-item>
+    </c-dropdown>
+
+    <c-dropdown align="end">
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">↓ Alineado derecha</c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Elemento 1</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 2</c-dropdown-item>
+      <c-dropdown-item href="#">Elemento 3</c-dropdown-item>
+    </c-dropdown>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Botón de tres puntos (kebab)</h2>
+  <div class="demo-row">
+
+    <c-dropdown align="end">
+      <c-slot name="trigger">
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:calc(var(--radius) - 2px);border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--foreground));cursor:pointer;transition:background 0.1s;" onmouseover="this.style.background='hsl(var(--accent))'" onmouseout="this.style.background='transparent'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </c-slot>
+      <c-dropdown-item href="#">Ver detalles</c-dropdown-item>
+      <c-dropdown-item href="#">Editar</c-dropdown-item>
+      <c-dropdown-item href="#">Duplicar</c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive">Eliminar</c-dropdown-item>
+    </c-dropdown>
+
+    <c-dropdown align="end">
+      <c-slot name="trigger">
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:calc(var(--radius) - 2px);border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--foreground));cursor:pointer;transition:background 0.1s;" onmouseover="this.style.background='hsl(var(--accent))'" onmouseout="this.style.background='transparent'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </c-slot>
+      <c-dropdown-item href="#">Ver detalles</c-dropdown-item>
+      <c-dropdown-item href="#">Editar</c-dropdown-item>
+      <c-dropdown-item href="#">Duplicar</c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive">Eliminar</c-dropdown-item>
+    </c-dropdown>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Ítem deshabilitado</h2>
+  <div class="demo-row">
+
+    <c-dropdown>
+      <c-slot name="trigger">
+        <c-button variant="outline" size="sm">
+          Con deshabilitar
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </c-button>
+      </c-slot>
+      <c-dropdown-item href="#">Editar</c-dropdown-item>
+      <c-dropdown-item disabled="true">Exportar (no disponible)</c-dropdown-item>
+      <c-dropdown-item href="#">Duplicar</c-dropdown-item>
+      <c-dropdown-separator />
+      <c-dropdown-item variant="destructive" disabled="true">Eliminar (sin permisos)</c-dropdown-item>
+    </c-dropdown>
+
+  </div>
+</div>
+
+{% endblock %}

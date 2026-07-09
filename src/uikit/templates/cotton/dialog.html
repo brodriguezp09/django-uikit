@@ -1,0 +1,42 @@
+{% load uikit %}
+<c-vars size="md" />
+
+{# Cierre programático: cualquier descendiente puede lanzar
+   el.dispatchEvent(new CustomEvent('uikit-dialog-close', {bubbles: true})) #}
+<div x-data="uikitDialog" class="contents" @uikit-dialog-close="hide()">
+
+  {# ── Trigger (named slot) ── #}
+  <div @click="show()" class="contents">{{ trigger }}</div>
+
+  {# ── Overlay + panel ── #}
+  <div role="dialog"
+       aria-modal="true"
+       x-cloak
+       class="fixed inset-0 z-50 items-center justify-center p-4"
+       :class="overlayClasses()"
+       @keydown.escape.window="hide()"
+       @click="onOverlayClick($event)">
+
+    {# Backdrop #}
+    <div class="fixed inset-0 bg-black/60" data-dialog-backdrop></div>
+
+    {# Panel #}
+    <div class="relative z-10 bg-card border border-border rounded-lg shadow-xl {{ size|dialog_size }} max-h-[90vh] overflow-y-auto"
+         data-dialog-panel>
+
+      {# Close button #}
+      <button type="button"
+              data-dialog-close
+              data-dialog-x
+              aria-label="Cerrar"
+              class="absolute top-4 right-4 rounded-sm opacity-50 hover:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      {{ slot }}
+    </div>
+  </div>
+</div>

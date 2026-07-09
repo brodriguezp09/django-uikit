@@ -1,0 +1,27 @@
+{% load uikit %}
+<c-vars size="md" />
+
+<label class="inline-flex items-center gap-2 cursor-pointer select-none">
+
+  <div class="relative shrink-0 {{ size|control_size }}">
+
+    <input
+      type="radio"
+      class="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+      {{ attrs }}
+    />
+
+    <div class="absolute inset-0 rounded-full border border-input bg-background
+                peer-checked:border-primary
+                peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2
+                peer-disabled:opacity-50
+                transition-colors pointer-events-none"></div>
+
+    <div class="absolute inset-[3px] rounded-full bg-primary
+                opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"></div>
+
+  </div>
+
+  {% if slot %}<span class="text-sm leading-none">{{ slot }}</span>{% endif %}
+
+</label>

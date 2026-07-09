@@ -1,0 +1,5 @@
+<c-vars align="left" muted="false" />
+<td class="px-4 py-3 align-middle
+           {% if align == 'right' %}text-right{% elif align == 'center' %}text-center{% endif %}
+           {% if muted == 'true' %}text-muted-foreground{% endif %}"
+    {{ attrs }}>{{ slot }}</td>

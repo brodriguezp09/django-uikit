@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Sheet{% endblock %}
+{% block topbar_title %}Sheet{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Posición</h2>
+  <div class="demo-row">
+
+    <c-sheet side="right">
+      <c-slot name="trigger"><c-button variant="outline">Right (default)</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel derecho</c-sheet-title>
+        <c-sheet-description>Se desliza desde el lado derecho de la pantalla.</c-sheet-description>
+      </c-sheet-header>
+      <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));">Contenido del panel. Puedes poner formularios, listas, configuraciones o cualquier cosa aquí.</p>
+      <c-sheet-footer>
+        <c-sheet-close>Cerrar</c-sheet-close>
+        <c-sheet-close variant="default">Guardar</c-sheet-close>
+      </c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="left">
+      <c-slot name="trigger"><c-button variant="outline">Left</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel izquierdo</c-sheet-title>
+        <c-sheet-description>Ideal para menús de navegación o filtros laterales.</c-sheet-description>
+      </c-sheet-header>
+      <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));">Contenido del panel izquierdo.</p>
+      <c-sheet-footer>
+        <c-sheet-close>Cerrar</c-sheet-close>
+      </c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="top">
+      <c-slot name="trigger"><c-button variant="outline">Top</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel superior</c-sheet-title>
+        <c-sheet-description>Se desliza desde la parte superior.</c-sheet-description>
+      </c-sheet-header>
+      <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));">Útil para notificaciones o búsqueda global.</p>
+      <c-sheet-footer>
+        <c-sheet-close>Cerrar</c-sheet-close>
+      </c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="bottom">
+      <c-slot name="trigger"><c-button variant="outline">Bottom</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel inferior</c-sheet-title>
+        <c-sheet-description>Patrón common en mobile: bottom sheet.</c-sheet-description>
+      </c-sheet-header>
+      <p style="font-size:0.875rem;color:hsl(var(--muted-foreground));">Contenido del panel inferior.</p>
+      <c-sheet-footer>
+        <c-sheet-close>Cerrar</c-sheet-close>
+      </c-sheet-footer>
+    </c-sheet>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Tamaños (right)</h2>
+  <div class="demo-row">
+
+    <c-sheet side="right" size="sm">
+      <c-slot name="trigger"><c-button variant="outline">sm</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel sm</c-sheet-title>
+        <c-sheet-description>288px de ancho.</c-sheet-description>
+      </c-sheet-header>
+      <c-sheet-footer><c-sheet-close>Cerrar</c-sheet-close></c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="right" size="md">
+      <c-slot name="trigger"><c-button variant="outline">md</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel md</c-sheet-title>
+        <c-sheet-description>384px de ancho (default).</c-sheet-description>
+      </c-sheet-header>
+      <c-sheet-footer><c-sheet-close>Cerrar</c-sheet-close></c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="right" size="lg">
+      <c-slot name="trigger"><c-button variant="outline">lg</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel lg</c-sheet-title>
+        <c-sheet-description>540px de ancho.</c-sheet-description>
+      </c-sheet-header>
+      <c-sheet-footer><c-sheet-close>Cerrar</c-sheet-close></c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="right" size="xl">
+      <c-slot name="trigger"><c-button variant="outline">xl</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel xl</c-sheet-title>
+        <c-sheet-description>720px de ancho.</c-sheet-description>
+      </c-sheet-header>
+      <c-sheet-footer><c-sheet-close>Cerrar</c-sheet-close></c-sheet-footer>
+    </c-sheet>
+
+    <c-sheet side="right" size="full">
+      <c-slot name="trigger"><c-button variant="outline">full</c-button></c-slot>
+      <c-sheet-header>
+        <c-sheet-title>Panel full</c-sheet-title>
+        <c-sheet-description>Ocupa toda la pantalla.</c-sheet-description>
+      </c-sheet-header>
+      <c-sheet-footer><c-sheet-close>Cerrar</c-sheet-close></c-sheet-footer>
+    </c-sheet>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Caso de uso — formulario de edición</h2>
+  <c-sheet side="right" size="md">
+    <c-slot name="trigger"><c-button>Editar perfil</c-button></c-slot>
+    <c-sheet-header>
+      <c-sheet-title>Editar perfil</c-sheet-title>
+      <c-sheet-description>Actualiza tu información. Pulsa Guardar cuando hayas terminado.</c-sheet-description>
+    </c-sheet-header>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <div style="display:flex;flex-direction:column;gap:0.4rem;">
+        <label style="font-size:0.8rem;font-weight:500;">Nombre</label>
+        <c-input value="Borja Rodríguez" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;">
+        <label style="font-size:0.8rem;font-weight:500;">Email</label>
+        <c-input type="email" value="borja@ejemplo.com" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;">
+        <label style="font-size:0.8rem;font-weight:500;">Bio</label>
+        <c-textarea placeholder="Cuéntanos algo sobre ti…"></c-textarea>
+      </div>
+    </div>
+
+    <c-sheet-footer>
+      <c-sheet-close>Cancelar</c-sheet-close>
+      <c-sheet-close variant="default">Guardar cambios</c-sheet-close>
+    </c-sheet-footer>
+  </c-sheet>
+</div>
+
+{% endblock %}

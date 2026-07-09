@@ -1,0 +1,100 @@
+{% load uikit %}
+<c-vars name="" placeholder="Añadir etiqueta…" value="" max="0" separator="," disabled="false" />
+{% uid as tid %}
+<div x-data="{
+    tags: [],
+    input: '',
+    disabled: {{ disabled|lower }},
+    max: {{ max }},
+
+    init() {
+      const raw = '{{ value|escapejs }}';
+      if (raw) this.tags = raw.split('{{ separator }}').map(t => t.trim()).filter(Boolean);
+    },
+
+    add() {
+      const tag = this.input.trim();
+      if (!tag) return;
+      if (this.tags.includes(tag)) { this.input = ''; return; }
+      if (this.max > 0 && this.tags.length >= this.max) return;
+      this.tags.push(tag);
+      this.input = '';
+    },
+
+    remove(idx) {
+      if (!this.disabled) this.tags.splice(idx, 1);
+    },
+
+    onKey(e) {
+      if (['Enter', ',', 'Tab'].includes(e.key)) {
+        e.preventDefault();
+        this.add();
+      } else if (e.key === 'Backspace' && !this.input && this.tags.length) {
+        this.tags.pop();
+      }
+    },
+
+    canAdd() { return this.max === 0 || this.tags.length < this.max; }
+  }"
+  class="w-full"
+  id="{{ tid }}">
+
+  <!-- Hidden input — envía tags como string separado por comas -->
+  <input type="hidden"
+         name="{{ name }}"
+         :value="tags.join('{{ separator }}')" />
+
+  <!-- Tag container -->
+  <div @click="$refs.tinput.focus()"
+       :class="disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-text'"
+       class="flex flex-wrap items-center gap-1.5 min-h-[2.5rem] w-full rounded-md
+              border border-input bg-background px-2.5 py-2
+              focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-0
+              transition-shadow">
+
+    <!-- Tags -->
+    <template x-for="(tag, idx) in tags" :key="tag">
+      <span class="inline-flex items-center gap-1 rounded-md
+                   bg-secondary text-secondary-foreground
+                   px-2 py-0.5 text-xs font-medium">
+        <span x-text="tag"></span>
+        <button x-show="!disabled"
+                type="button"
+                @click.stop="remove(idx)"
+                class="ml-0.5 rounded-sm opacity-60 hover:opacity-100 transition-opacity
+                       focus:outline-none focus:ring-1 focus:ring-ring">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </span>
+    </template>
+
+    <!-- Text input -->
+    <input type="text"
+           x-ref="tinput"
+           x-model="input"
+           @keydown="onKey($event)"
+           @blur="add()"
+           :disabled="disabled"
+           :placeholder="tags.length === 0 ? '{{ placeholder }}' : (canAdd() ? '{{ placeholder }}' : '')"
+           class="flex-1 min-w-[6rem] border-0 bg-transparent p-0 text-sm
+                  outline-none placeholder:text-muted-foreground
+                  disabled:cursor-not-allowed" />
+  </div>
+
+  <!-- Counter & hint -->
+  <div class="flex items-center justify-between mt-1.5">
+    <p class="text-xs text-muted-foreground">
+      Presiona <kbd class="px-1 py-0.5 rounded bg-muted border border-border text-[10px]">Enter</kbd>
+      o <kbd class="px-1 py-0.5 rounded bg-muted border border-border text-[10px]">,</kbd> para añadir
+    </p>
+    {% if max != '0' %}
+    <p class="text-xs text-muted-foreground tabular-nums">
+      <span x-text="tags.length"></span> / {{ max }}
+    </p>
+    {% endif %}
+  </div>
+
+</div>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+*.egg
+
+# Node (build tooling only — not distributed)
+tailwind/node_modules/
+
+# Django
+*.sqlite3
+media/
+example/staticfiles/
+example/tmp_sessions/
+
+# OS
+.DS_Store
+Thumbs.db

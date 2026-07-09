@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Empty State — UIKit Demo{% endblock %}
+{% block topbar_title %}Empty State{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-4xl space-y-10">
+
+  <!-- ── Basic ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Básico</h2>
+    <div class="rounded-lg border border-border bg-card">
+      <c-empty-state
+        title="Sin resultados"
+        description="No hemos encontrado nada que coincida con tu búsqueda. Intenta con otros términos."
+        icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'>
+        <c-slot name="action">
+          <c-button variant="outline">Limpiar filtros</c-button>
+        </c-slot>
+      </c-empty-state>
+    </div>
+  </section>
+
+  <!-- ── Sizes ──────────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Sizes</h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          size="sm"
+          title="Sin datos"
+          description="No hay elementos."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'>
+        </c-empty-state>
+      </div>
+
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          size="md"
+          title="Sin datos"
+          description="No hay elementos disponibles."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'>
+        </c-empty-state>
+      </div>
+
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          size="lg"
+          title="Sin datos"
+          description="No hay elementos disponibles."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'>
+        </c-empty-state>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Real-world patterns ────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Patrones reales</h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+      <!-- No files -->
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          title="No hay archivos"
+          description="Sube tu primer archivo para empezar a organizarlo.">
+          <c-slot name="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </c-slot>
+          <c-slot name="action">
+            <c-button>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Subir archivo
+            </c-button>
+          </c-slot>
+        </c-empty-state>
+      </div>
+
+      <!-- No notifications -->
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          title="Todo al día"
+          description="No tienes notificaciones pendientes por leer."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'>
+        </c-empty-state>
+      </div>
+
+      <!-- No team members -->
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          title="Tu equipo está vacío"
+          description="Invita a compañeros para colaborar en proyectos juntos."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'>
+          <c-slot name="action">
+            <c-button>Invitar miembro</c-button>
+            <c-button variant="outline">Ver guía</c-button>
+          </c-slot>
+        </c-empty-state>
+      </div>
+
+      <!-- Error state -->
+      <div class="rounded-lg border border-border bg-card">
+        <c-empty-state
+          title="No se pudieron cargar los datos"
+          description="Ha ocurrido un error al conectar con el servidor. Inténtalo de nuevo."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'>
+          <c-slot name="action">
+            <c-button variant="outline">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              Reintentar
+            </c-button>
+          </c-slot>
+        </c-empty-state>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── In a table ─────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">En una tabla</h2>
+    <div class="rounded-lg border border-border overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-muted/50 border-b border-border">
+          <tr>
+            <th class="text-left px-4 py-2.5 font-medium text-muted-foreground">Nombre</th>
+            <th class="text-left px-4 py-2.5 font-medium text-muted-foreground">Estado</th>
+            <th class="text-left px-4 py-2.5 font-medium text-muted-foreground">Fecha</th>
+            <th class="text-right px-4 py-2.5 font-medium text-muted-foreground">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4" class="p-0">
+              <c-empty-state
+                size="sm"
+                title="No hay registros"
+                description="Crea un nuevo elemento para verlo aquí."
+                icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>'>
+                <c-slot name="action">
+                  <c-button size="sm">Nuevo registro</c-button>
+                </c-slot>
+              </c-empty-state>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

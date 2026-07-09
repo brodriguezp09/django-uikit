@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Rich Textarea{% endblock %}
+{% block topbar_title %}Rich Textarea — TinyMCE self-hosted{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Standard (default)</h2>
+  <c-rich-textarea name="body" />
+</div>
+
+<div class="demo-section">
+  <h2>Minimal toolbar</h2>
+  <c-rich-textarea toolbar="minimal" height="200" name="summary" />
+</div>
+
+<div class="demo-section">
+  <h2>Basic toolbar</h2>
+  <c-rich-textarea toolbar="basic" height="220" name="description" />
+</div>
+
+<div class="demo-section">
+  <h2>Full toolbar</h2>
+  <c-rich-textarea toolbar="full" height="380" name="content" />
+</div>
+
+<div class="demo-section">
+  <h2>Con contenido inicial</h2>
+  <c-rich-textarea toolbar="standard" height="260" name="notes">
+    <p>Este editor ya tiene <strong>contenido</strong> al cargarse.</p>
+    <ul>
+      <li>Soporta listas</li>
+      <li><a href="#">Y enlaces</a></li>
+    </ul>
+  </c-rich-textarea>
+</div>
+
+<div class="demo-section">
+  <h2>En un form real</h2>
+  <form style="display:flex;flex-direction:column;gap:1.25rem;max-width:36rem"
+        method="post" action="#">
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Título</label>
+      <c-input name="title" placeholder="Título del artículo" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Contenido</label>
+      <c-rich-textarea name="content" height="320" />
+    </div>
+    <div class="demo-row">
+      <c-button type="submit">Publicar</c-button>
+      <c-button variant="outline" type="reset">Descartar</c-button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Table — UIKit Demo{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-10 max-w-6xl">
+
+  <!-- ── Basic table ──────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-lg font-semibold mb-3">Basic table</h2>
+    <c-table>
+      <c-table-header>
+        <c-table-row>
+          <c-table-head>Name</c-table-head>
+          <c-table-head>Role</c-table-head>
+          <c-table-head>Plan</c-table-head>
+          <c-table-head>Status</c-table-head>
+          <c-table-head class="text-right">Actions</c-table-head>
+        </c-table-row>
+      </c-table-header>
+      <c-table-body>
+        {% for u in page_obj %}
+        <c-table-row>
+          <c-table-cell>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold
+                           flex items-center justify-center shrink-0">
+                {{ u.name|slice:":1" }}
+              </span>
+              <span class="font-medium">{{ u.name }}</span>
+            </div>
+          </c-table-cell>
+          <c-table-cell>{{ u.role }}</c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
+              {% if u.plan == 'Enterprise' %}bg-purple-100 text-purple-700
+              {% elif u.plan == 'Pro' %}bg-blue-100 text-blue-700
+              {% else %}bg-muted text-muted-foreground{% endif %}">
+              {{ u.plan }}
+            </span>
+          </c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center gap-1 text-xs font-medium
+              {% if u.status == 'Active' %}text-green-700{% else %}text-muted-foreground{% endif %}">
+              <span class="w-1.5 h-1.5 rounded-full
+                {% if u.status == 'Active' %}bg-green-500{% else %}bg-muted-foreground{% endif %}"></span>
+              {{ u.status }}
+            </span>
+          </c-table-cell>
+          <c-table-cell class="text-right">
+            <div class="flex items-center justify-end gap-1">
+              <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                onmouseout="this.style.background='';this.style.color=''"
+                title="Ver detalle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                onmouseout="this.style.background='';this.style.color=''"
+                title="Editar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+              </button>
+              <div class="relative inline-block" x-data="{open:false}">
+                <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                  onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                  onmouseout="this.style.background='';this.style.color=''"
+                  @click="open=!open" @click.outside="open=false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                </button>
+                <div x-show="open" x-transition
+                     class="absolute right-0 mt-1 w-36 bg-popover border border-border rounded-md shadow-md z-20 py-1 text-sm">
+                  <button class="w-full text-left px-3 py-1.5 hover:bg-muted transition-colors">Duplicar</button>
+                  <button class="w-full text-left px-3 py-1.5 hover:bg-muted transition-colors">Exportar</button>
+                  <div class="my-1 border-t border-border"></div>
+                  <button class="w-full text-left px-3 py-1.5 text-destructive hover:bg-muted transition-colors">Eliminar</button>
+                </div>
+              </div>
+            </div>
+          </c-table-cell>
+        </c-table-row>
+        {% endfor %}
+      </c-table-body>
+    </c-table>
+  </section>
+
+  <!-- ── Expandable rows table ─────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-lg font-semibold mb-1">Expandable rows</h2>
+    <p class="text-sm text-muted-foreground mb-3">Click a row to see detailed information.</p>
+    <c-table>
+      <c-table-header>
+        <c-table-row>
+          <c-table-head class="w-9"></c-table-head>
+          <c-table-head>User</c-table-head>
+          <c-table-head>Role</c-table-head>
+          <c-table-head>Plan</c-table-head>
+          <c-table-head>Status</c-table-head>
+          <c-table-head>Joined</c-table-head>
+        </c-table-row>
+      </c-table-header>
+      <c-table-body>
+        {% for u in all_users %}
+        <c-table-expand-row>
+          <c-slot name="detail">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <div class="sm:w-56 shrink-0">
+                <c-expand-stats>
+                  <c-expand-stat value="{{ u.projects }}" label="Projects" />
+                  <c-expand-stat value="{{ u.tasks }}" label="Open tasks" />
+                  <c-expand-stat value="{{ u.revenue }}" label="Revenue" />
+                </c-expand-stats>
+              </div>
+              <div class="flex-1">
+                <c-expand-fields>
+                  <c-expand-field label="Email">{{ u.email }}</c-expand-field>
+                  <c-expand-field label="Phone">{{ u.phone }}</c-expand-field>
+                  <c-expand-field label="Last login">{{ u.last_login }}</c-expand-field>
+                  <c-expand-field label="2FA">{{ u.twofa }}</c-expand-field>
+                  <c-expand-field label="Location">{{ u.location }}</c-expand-field>
+                </c-expand-fields>
+              </div>
+            </div>
+          </c-slot>
+          <!-- Main row cells (after the chevron) -->
+          <c-table-cell>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold
+                           flex items-center justify-center shrink-0">
+                {{ u.name|slice:":1" }}
+              </span>
+              <span class="font-medium">{{ u.name }}</span>
+            </div>
+          </c-table-cell>
+          <c-table-cell>{{ u.role }}</c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
+              {% if u.plan == 'Enterprise' %}bg-purple-100 text-purple-700
+              {% elif u.plan == 'Pro' %}bg-blue-100 text-blue-700
+              {% else %}bg-muted text-muted-foreground{% endif %}">
+              {{ u.plan }}
+            </span>
+          </c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center gap-1 text-xs font-medium
+              {% if u.status == 'Active' %}text-green-700{% else %}text-muted-foreground{% endif %}">
+              <span class="w-1.5 h-1.5 rounded-full
+                {% if u.status == 'Active' %}bg-green-500{% else %}bg-muted-foreground{% endif %}"></span>
+              {{ u.status }}
+            </span>
+          </c-table-cell>
+          <c-table-cell class="text-muted-foreground">{{ u.joined }}</c-table-cell>
+        </c-table-expand-row>
+        {% endfor %}
+      </c-table-body>
+    </c-table>
+  </section>
+
+  <!-- ── Filters + pagination table ──────────────────────────────────────── -->
+  <section>
+    <h2 class="text-lg font-semibold mb-3">Search, filters &amp; pagination</h2>
+    <form method="get" class="flex flex-wrap gap-2 mb-4" id="filter-form">
+      <div class="flex items-center gap-0 border border-border rounded-md overflow-hidden bg-background">
+        <span class="px-2.5 text-muted-foreground">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="text" name="q" value="{{ q }}" placeholder="Search users…"
+               class="py-1.5 pr-3 text-sm bg-transparent outline-none w-44" />
+      </div>
+      <select name="status" class="border border-border rounded-md px-2.5 py-1.5 text-sm bg-background outline-none">
+        <option value="">All statuses</option>
+        <option value="Active" {% if status == "Active" %}selected{% endif %}>Active</option>
+        <option value="Inactive" {% if status == "Inactive" %}selected{% endif %}>Inactive</option>
+      </select>
+      <select name="role" class="border border-border rounded-md px-2.5 py-1.5 text-sm bg-background outline-none">
+        <option value="">All roles</option>
+        <option value="Admin" {% if role == "Admin" %}selected{% endif %}>Admin</option>
+        <option value="Editor" {% if role == "Editor" %}selected{% endif %}>Editor</option>
+        <option value="Viewer" {% if role == "Viewer" %}selected{% endif %}>Viewer</option>
+      </select>
+      <select name="plan" class="border border-border rounded-md px-2.5 py-1.5 text-sm bg-background outline-none">
+        <option value="">All plans</option>
+        <option value="Free" {% if plan == "Free" %}selected{% endif %}>Free</option>
+        <option value="Pro" {% if plan == "Pro" %}selected{% endif %}>Pro</option>
+        <option value="Enterprise" {% if plan == "Enterprise" %}selected{% endif %}>Enterprise</option>
+      </select>
+      <button type="submit"
+              class="px-3 py-1.5 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+        Filter
+      </button>
+      <a href="{% url 'demo-table' %}"
+         class="px-3 py-1.5 text-sm border border-border rounded-md hover:bg-muted transition-colors text-muted-foreground">
+        Clear
+      </a>
+    </form>
+
+    <c-table>
+      <c-table-header>
+        <c-table-row>
+          <c-table-head>Name</c-table-head>
+          <c-table-head>Role</c-table-head>
+          <c-table-head>Plan</c-table-head>
+          <c-table-head>Status</c-table-head>
+          <c-table-head class="text-right">Actions</c-table-head>
+        </c-table-row>
+      </c-table-header>
+      <c-table-body>
+        {% for u in page_obj %}
+        <c-table-row>
+          <c-table-cell>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold
+                           flex items-center justify-center shrink-0">
+                {{ u.name|slice:":1" }}
+              </span>
+              <span class="font-medium">{{ u.name }}</span>
+            </div>
+          </c-table-cell>
+          <c-table-cell>{{ u.role }}</c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
+              {% if u.plan == 'Enterprise' %}bg-purple-100 text-purple-700
+              {% elif u.plan == 'Pro' %}bg-blue-100 text-blue-700
+              {% else %}bg-muted text-muted-foreground{% endif %}">
+              {{ u.plan }}
+            </span>
+          </c-table-cell>
+          <c-table-cell>
+            <span class="inline-flex items-center gap-1 text-xs font-medium
+              {% if u.status == 'Active' %}text-green-700{% else %}text-muted-foreground{% endif %}">
+              <span class="w-1.5 h-1.5 rounded-full
+                {% if u.status == 'Active' %}bg-green-500{% else %}bg-muted-foreground{% endif %}"></span>
+              {{ u.status }}
+            </span>
+          </c-table-cell>
+          <c-table-cell class="text-right">
+            <div class="flex items-center justify-end gap-1">
+              <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                onmouseout="this.style.background='';this.style.color=''"
+                title="Ver detalle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                onmouseout="this.style.background='';this.style.color=''"
+                title="Editar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+              </button>
+              <div class="relative inline-block" x-data="{open:false}">
+                <button class="p-1.5 rounded text-muted-foreground transition-colors"
+                  onmouseover="this.style.background='hsl(var(--muted))';this.style.color='hsl(var(--foreground))'"
+                  onmouseout="this.style.background='';this.style.color=''"
+                  @click="open=!open" @click.outside="open=false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                </button>
+                <div x-show="open" x-transition
+                     class="absolute right-0 mt-1 w-36 bg-popover border border-border rounded-md shadow-md z-20 py-1 text-sm">
+                  <button class="w-full text-left px-3 py-1.5 hover:bg-muted transition-colors">Duplicar</button>
+                  <button class="w-full text-left px-3 py-1.5 hover:bg-muted transition-colors">Exportar</button>
+                  <div class="my-1 border-t border-border"></div>
+                  <button class="w-full text-left px-3 py-1.5 text-destructive hover:bg-muted transition-colors">Eliminar</button>
+                </div>
+              </div>
+            </div>
+          </c-table-cell>
+        </c-table-row>
+        {% endfor %}
+      </c-table-body>
+    </c-table>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="mt-4">
+      <c-pagination :page_obj="page_obj"
+                    base_url="?q={{ q }}&status={{ status }}&role={{ role }}&plan={{ plan }}&page=" />
+    </div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

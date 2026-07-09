@@ -1,0 +1,24 @@
+<c-vars orientation="horizontal" decorative="true" />
+
+{% if orientation == "vertical" %}
+  <div role="{% if decorative == 'true' %}none{% else %}separator{% endif %}"
+       aria-orientation="vertical"
+       class="shrink-0 bg-border w-px self-stretch"
+       {{ attrs }}></div>
+{% else %}
+  {% if slot %}
+    <div role="{% if decorative == 'true' %}none{% else %}separator{% endif %}"
+         aria-orientation="horizontal"
+         class="flex items-center gap-3 text-xs text-muted-foreground {{ attrs.class }}"
+         {{ attrs }}>
+      <div class="flex-1 h-px bg-border"></div>
+      <span class="shrink-0">{{ slot }}</span>
+      <div class="flex-1 h-px bg-border"></div>
+    </div>
+  {% else %}
+    <div role="{% if decorative == 'true' %}none{% else %}separator{% endif %}"
+         aria-orientation="horizontal"
+         class="shrink-0 bg-border h-px w-full"
+         {{ attrs }}></div>
+  {% endif %}
+{% endif %}

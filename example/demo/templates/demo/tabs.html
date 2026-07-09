@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Tabs — UIKit Demo{% endblock %}
+{% block topbar_title %}Tabs{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-12">
+
+  <!-- ── Line (default) ──────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-1 pb-2 border-b border-border">Line</h2>
+    <div class="mt-5">
+      <c-tabs default="overview" variant="line">
+        <c-tabs-list>
+          <c-tab tab="overview">Overview</c-tab>
+          <c-tab tab="activity">Activity</c-tab>
+          <c-tab tab="settings">Settings</c-tab>
+          <c-tab tab="disabled" disabled="true">Disabled</c-tab>
+        </c-tabs-list>
+
+        <c-tabs-panel tab="overview" class="pt-5 space-y-3">
+          <p class="text-sm text-muted-foreground">This is the <strong class="text-foreground">Overview</strong> panel. Use tabs to organize content into logical sections without leaving the page.</p>
+          <div class="grid grid-cols-3 gap-3">
+            {% for label, val in overview_stats %}
+            <div class="rounded-lg border border-border bg-card px-4 py-3">
+              <div class="text-lg font-semibold">{{ val }}</div>
+              <div class="text-xs text-muted-foreground mt-0.5">{{ label }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </c-tabs-panel>
+
+        <c-tabs-panel tab="activity" class="pt-5">
+          <ul class="space-y-3 text-sm">
+            {% for ev in activity %}
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs shrink-0 mt-0.5">{{ ev.user|slice:":1" }}</span>
+              <div>
+                <span class="font-medium">{{ ev.user }}</span>
+                <span class="text-muted-foreground"> {{ ev.action }}</span>
+                <div class="text-xs text-muted-foreground mt-0.5">{{ ev.time }}</div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </c-tabs-panel>
+
+        <c-tabs-panel tab="settings" class="pt-5 space-y-4">
+          <c-form-field label="Project name" hint="Used as the display name across the app.">
+            <c-input value="django-uikit" />
+          </c-form-field>
+          <c-form-field label="Visibility">
+            <c-select>
+              <option>Public</option>
+              <option selected>Private</option>
+            </c-select>
+          </c-form-field>
+          <c-button size="sm">Save changes</c-button>
+        </c-tabs-panel>
+      </c-tabs>
+    </div>
+  </section>
+
+  <!-- ── Pills ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-1 pb-2 border-b border-border">Pills</h2>
+    <div class="mt-5">
+      <c-tabs default="all" variant="pills">
+        <c-tabs-list>
+          <c-tab tab="all">All</c-tab>
+          <c-tab tab="active">Active</c-tab>
+          <c-tab tab="draft">Draft</c-tab>
+          <c-tab tab="archived">Archived</c-tab>
+        </c-tabs-list>
+
+        <c-tabs-panel tab="all" class="pt-5">
+          <p class="text-sm text-muted-foreground">Showing <strong class="text-foreground">all 24 projects</strong> across your workspace.</p>
+        </c-tabs-panel>
+        <c-tabs-panel tab="active" class="pt-5">
+          <p class="text-sm text-muted-foreground">Showing <strong class="text-foreground">12 active projects</strong>.</p>
+        </c-tabs-panel>
+        <c-tabs-panel tab="draft" class="pt-5">
+          <p class="text-sm text-muted-foreground">Showing <strong class="text-foreground">8 drafts</strong> pending review.</p>
+        </c-tabs-panel>
+        <c-tabs-panel tab="archived" class="pt-5">
+          <p class="text-sm text-muted-foreground">Showing <strong class="text-foreground">4 archived projects</strong>.</p>
+        </c-tabs-panel>
+      </c-tabs>
+    </div>
+  </section>
+
+  <!-- ── Boxed ───────────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-1 pb-2 border-b border-border">Boxed</h2>
+    <div class="mt-5">
+      <c-tabs default="account" variant="boxed">
+        <c-tabs-list>
+          <c-tab tab="account">Account</c-tab>
+          <c-tab tab="security">Security</c-tab>
+          <c-tab tab="notifications">Notifications</c-tab>
+        </c-tabs-list>
+
+        <div class="border border-border rounded-b-lg rounded-tr-lg bg-card p-5 space-y-4">
+          <c-tabs-panel tab="account" class="space-y-4">
+            <c-form-section columns="2">
+              <c-form-field label="Full name">
+                <c-input value="Borja Rodríguez" />
+              </c-form-field>
+              <c-form-field label="Email">
+                <c-input type="email" value="borja@acme.com" />
+              </c-form-field>
+              <div class="sm:col-span-2">
+                <c-form-field label="Bio" hint="Max 160 characters.">
+                  <c-textarea rows="3" placeholder="Tell us about yourself…"></c-textarea>
+                </c-form-field>
+              </div>
+            </c-form-section>
+            <c-button size="sm">Update account</c-button>
+          </c-tabs-panel>
+
+          <c-tabs-panel tab="security" class="space-y-4">
+            <c-form-field label="Current password">
+              <c-input type="password" placeholder="••••••••" />
+            </c-form-field>
+            <c-form-section columns="2">
+              <c-form-field label="New password">
+                <c-input type="password" placeholder="••••••••" />
+              </c-form-field>
+              <c-form-field label="Confirm password">
+                <c-input type="password" placeholder="••••••••" />
+              </c-form-field>
+            </c-form-section>
+            <c-button size="sm">Change password</c-button>
+          </c-tabs-panel>
+
+          <c-tabs-panel tab="notifications" class="space-y-3">
+            {% for notif in notifications %}
+            <div class="flex items-center justify-between py-2 border-b border-border last:border-0">
+              <div>
+                <p class="text-sm font-medium">{{ notif.label }}</p>
+                <p class="text-xs text-muted-foreground">{{ notif.desc }}</p>
+              </div>
+              <c-badge variant="{{ notif.variant }}" size="sm">{{ notif.status }}</c-badge>
+            </div>
+            {% endfor %}
+          </c-tabs-panel>
+        </div>
+      </c-tabs>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

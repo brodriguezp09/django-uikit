@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Tooltip — UIKit Demo{% endblock %}
+{% block topbar_title %}Tooltip{% endblock %}
+
+{% block content %}
+<div class="p-6 max-w-3xl space-y-10">
+
+  <!-- ── Positions ───────────────────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Positions</h2>
+    <div class="flex flex-wrap items-center justify-center gap-8 py-8">
+      <c-tooltip text="Tooltip on top" position="top">
+        <c-button variant="outline">Top</c-button>
+      </c-tooltip>
+      <c-tooltip text="Tooltip on bottom" position="bottom">
+        <c-button variant="outline">Bottom</c-button>
+      </c-tooltip>
+      <c-tooltip text="Tooltip on left" position="left">
+        <c-button variant="outline">Left</c-button>
+      </c-tooltip>
+      <c-tooltip text="Tooltip on right" position="right">
+        <c-button variant="outline">Right</c-button>
+      </c-tooltip>
+    </div>
+  </section>
+
+  <!-- ── On different elements ───────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">On any element</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <c-tooltip text="Save your changes" position="top">
+        <c-button>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save
+        </c-button>
+      </c-tooltip>
+
+      <c-tooltip text="Delete permanently" position="top">
+        <c-button variant="destructive">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          Delete
+        </c-button>
+      </c-tooltip>
+
+      <c-tooltip text="Copy to clipboard" position="top">
+        <button class="p-2 rounded-md border border-border hover:bg-muted transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+      </c-tooltip>
+
+      <c-tooltip text="borja@acme.com" position="bottom">
+        <c-avatar alt="Borja Rodríguez" size="md" />
+      </c-tooltip>
+
+      <c-tooltip text="Pro plan — renews Jan 10" position="top">
+        <c-badge variant="purple">Pro</c-badge>
+      </c-tooltip>
+
+      <c-tooltip text="This field is required" position="right">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground cursor-help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </c-tooltip>
+    </div>
+  </section>
+
+  <!-- ── With icons in toolbar ───────────────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Icon toolbar</h2>
+    <div class="inline-flex items-center gap-0.5 p-1 rounded-lg border border-border bg-card">
+      {% for action in toolbar %}
+      <c-tooltip text="{{ action.label }}" position="bottom">
+        <button class="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+          {{ action.icon|safe }}
+        </button>
+      </c-tooltip>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── Accessibility: keyboard focus ───────────────────────────────────── -->
+  <section>
+    <h2 class="text-base font-semibold mb-4 pb-2 border-b border-border">Keyboard accessible</h2>
+    <p class="text-sm text-muted-foreground mb-4">Tab through these inputs — the tooltip shows on focus too.</p>
+    <div class="flex items-center gap-4">
+      <c-tooltip text="Lowercase letters and numbers only" position="top">
+        <c-input placeholder="Username" class="w-48" />
+      </c-tooltip>
+      <c-tooltip text="We'll never share your email" position="top">
+        <c-input type="email" placeholder="Email" class="w-48" />
+      </c-tooltip>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

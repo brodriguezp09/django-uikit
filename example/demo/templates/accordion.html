@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Accordion{% endblock %}
+{% block topbar_title %}Accordion{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Basic accordion</h2>
+  <div class="demo-group" style="max-width: 480px;">
+    <c-accordion>
+      <c-accordion-item title="What is django-uikit?">
+        A pip-installable Django component library built on django-cotton and Tailwind CSS.
+        No npm required in your project — the CSS is precompiled.
+      </c-accordion-item>
+      <c-accordion-item title="Do I need to configure Tailwind?">
+        No. The compiled <code>uikit.css</code> is bundled with the package. Just load it
+        with <code>{% templatetag openblock %} static 'uikit/css/uikit.css' {% templatetag closeblock %}</code>.
+      </c-accordion-item>
+      <c-accordion-item title="How do I customise the palette?">
+        Override the CSS custom properties (<code>--primary</code>, <code>--background</code>, etc.)
+        in your own stylesheet after loading <code>uikit.css</code>.
+      </c-accordion-item>
+    </c-accordion>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Second item open by default</h2>
+  <div class="demo-group" style="max-width: 480px;">
+    <c-accordion>
+      <c-accordion-item title="First item (closed)">
+        This item starts closed.
+      </c-accordion-item>
+      <c-accordion-item title="Second item (open)" open="true">
+        This item starts open because <code>open="true"</code> was passed.
+        Multiple items can be open simultaneously — it uses native
+        <code>&lt;details&gt;</code> semantics.
+      </c-accordion-item>
+      <c-accordion-item title="Third item">
+        A third item for good measure.
+      </c-accordion-item>
+    </c-accordion>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Full width</h2>
+  <div class="demo-group">
+    <c-accordion>
+      <c-accordion-item title="Can I nest components inside accordion content?">
+        Absolutely. The content area is a plain slot — you can put any cotton component
+        or HTML inside it, including buttons, forms, cards, and other accordions.
+      </c-accordion-item>
+      <c-accordion-item title="Is JavaScript required?">
+        No. The accordion is built on the native HTML
+        <code>&lt;details&gt;/&lt;summary&gt;</code> elements.
+        The chevron rotation is a pure CSS <code>group-open:</code> variant from Tailwind.
+      </c-accordion-item>
+    </c-accordion>
+  </div>
+</div>
+
+{% endblock %}

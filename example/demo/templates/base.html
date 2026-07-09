@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>django-uikit — {% block title %}Demo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'uikit/css/uikit.css' %}">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    .shell { display: flex; height: 100vh; font-family: var(--font-sans); background: hsl(var(--background)); color: hsl(var(--foreground)); }
+    .sidebar { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid hsl(var(--border)); background: hsl(var(--card)); overflow-y: auto; }
+    .sidebar-header { padding: 1.25rem 1rem 0.75rem; border-bottom: 1px solid hsl(var(--border)); }
+    .sidebar-header h1 { font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em; }
+    .sidebar-header p { font-size: 0.7rem; color: hsl(var(--muted-foreground)); margin-top: 0.2rem; }
+    .nav-section { padding: 0.75rem 0.5rem 0.25rem; }
+    .nav-section-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: hsl(var(--muted-foreground)); padding: 0 0.5rem; margin-bottom: 0.25rem; }
+    .nav-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; border-radius: calc(var(--radius) - 2px); font-size: 0.8rem; color: hsl(var(--foreground)); text-decoration: none; transition: background 0.1s; }
+    .nav-link:hover  { background: hsl(var(--accent)); }
+    .nav-link.active { background: hsl(var(--accent)); font-weight: 600; color: hsl(var(--accent-foreground)); }
+    .nav-link svg { flex-shrink: 0; opacity: 0.7; }
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.5rem; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card)); flex-shrink: 0; }
+    .topbar-title { font-size: 0.85rem; font-weight: 600; }
+    .topbar-actions { display: flex; gap: 0.5rem; }
+    .content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 2rem; }
+    .demo-section { margin-bottom: 2.5rem; }
+    .demo-section h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid hsl(var(--border)); }
+    .demo-group { margin-bottom: 1.25rem; }
+    .demo-label { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: hsl(var(--muted-foreground)); margin-bottom: 0.5rem; }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>django-uikit</h1>
+      <p>Component library</p>
+    </div>
+    <nav>
+      <div class="nav-section">
+        <div class="nav-section-label">Components</div>
+        <a href="{% url 'demo-accordion' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-accordion' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 12h18M3 16h18"/><polyline points="16 6 12 2 8 6"/><polyline points="8 18 12 22 16 18"/></svg>
+          Accordion
+        </a>
+        <a href="{% url 'demo-alert' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-alert' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Alert
+        </a>
+        <a href="{% url 'demo-avatar' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-avatar' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Avatar
+        </a>
+        <a href="{% url 'demo-badge' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-badge' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/></svg>
+          Badge
+        </a>
+        <a href="{% url 'demo-breadcrumb' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-breadcrumb' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          Breadcrumb
+        </a>
+        <a href="{% url 'demo-buttons' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-buttons' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.001 4h1.373a2 2 0 0 1 1.894 1.37L11 11H6.001V4Z"/><path d="m12.001 4 1.373-.001a2 2 0 0 1 1.894 1.37L17 11h-5V4Z"/></svg>
+          Button
+        </a>
+        <a href="{% url 'demo-calendar' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-calendar' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          Calendar
+        </a>
+        <a href="{% url 'demo-card' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-card' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
+          Card
+        </a>
+        <a href="{% url 'demo-controls' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-controls' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"/><path d="M9 5h12M9 12h12M9 19h12"/><rect x="3" y="10" width="4" height="4" rx="1"/><circle cx="5" cy="19" r="2"/></svg>
+          Checkbox &amp; Radio
+        </a>
+        <a href="{% url 'demo-combobox' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-combobox' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h9"/><path d="m14 15 3 3 3-3"/><path d="M17 18V9"/></svg>
+          Combobox
+        </a>
+        <a href="{% url 'demo-datepicker' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-datepicker' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Datepicker
+        </a>
+        <a href="{% url 'demo-dialog' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-dialog' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          Dialog
+        </a>
+        <a href="{% url 'demo-dropdown' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-dropdown' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M3 7h18M7 3h10"/><polyline points="8 15 12 19 16 15"/></svg>
+          Dropdown
+        </a>
+        <a href="{% url 'demo-empty-state' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-empty-state' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          Empty State
+        </a>
+        <a href="{% url 'demo-form' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-form' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h6"/><path d="M9 21V9"/></svg>
+          Form
+        </a>
+        <a href="{% url 'demo-form-django' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-form-django' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          Form Django
+        </a>
+        <a href="{% url 'demo-form-fields' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-form-fields' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h11"/></svg>
+          Form Fields
+        </a>
+        <a href="{% url 'demo-form-steps' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-form-steps' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><path d="M5 12v-2a7 7 0 0 1 14 0v2"/></svg>
+          Form Steps
+        </a>
+        <a href="{% url 'demo-icons' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-icons' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Icons
+        </a>
+        <a href="{% url 'demo-inputs' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-inputs' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 12h.01"/></svg>
+          Input
+        </a>
+        <a href="{% url 'demo-input-group' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-input-group' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M2 10h4M18 10h4M6 6v12M18 6v12"/></svg>
+          Input Group
+        </a>
+        <a href="{% url 'demo-menubar' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-menubar' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 3v6M15 3v6"/></svg>
+          Menubar
+        </a>
+        <a href="{% url 'demo-nav-menu' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-nav-menu' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h12"/><polyline points="15 15 18 18 15 21"/></svg>
+          Nav Menu
+        </a>
+        <a href="{% url 'demo-pagination' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-pagination' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M3 9h6M3 15h6"/><polyline points="15 10 18 7 21 10"/><polyline points="15 14 18 17 21 14"/></svg>
+          Pagination
+        </a>
+        <a href="{% url 'demo-popover' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-popover' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h4"/></svg>
+          Popover
+        </a>
+        <a href="{% url 'demo-progress' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-progress' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="8" x="3" y="8" rx="2"/><path d="M3 12h8"/></svg>
+          Progress
+        </a>
+        <a href="{% url 'demo-rich-textarea' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-rich-textarea' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Rich Textarea
+        </a>
+        <a href="{% url 'demo-separator' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-separator' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          Separator
+        </a>
+        <a href="{% url 'demo-sheet' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-sheet' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+          Sheet
+        </a>
+        <a href="{% url 'demo-sidebar' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-sidebar' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          Sidebar
+        </a>
+        <a href="{% url 'demo-skeleton' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-skeleton' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg>
+          Skeleton
+        </a>
+        <a href="{% url 'demo-spinner' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-spinner' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+          Spinner
+        </a>
+        <a href="{% url 'demo-switch' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-switch' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="6"/><circle cx="8" cy="12" r="3" fill="currentColor"/></svg>
+          Switch
+        </a>
+        <a href="{% url 'demo-table' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-table' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          Table
+        </a>
+        <a href="{% url 'demo-table-expand' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-table-expand' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/><path d="m13 13 3 3-3 3"/></svg>
+          Table Expand
+        </a>
+        <a href="{% url 'demo-tabs' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-tabs' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 3v6M15 3v6"/></svg>
+          Tabs
+        </a>
+        <a href="{% url 'demo-tags-input' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-tags-input' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+          Tags Input
+        </a>
+        <a href="{% url 'demo-rich-textarea' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-rich-textarea' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Rich Textarea
+        </a>
+        <a href="{% url 'demo-tooltip' %}" class="nav-link {% if request.resolver_match.url_name == 'demo-tooltip' %}active{% endif %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h4"/></svg>
+          Tooltip
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <span class="topbar-title">{% block topbar_title %}{% endblock %}</span>
+        <div class="topbar-actions"></div>
+      </div>
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+
+  </div><!-- /.shell -->
+
+  <!-- Messages / toasts -->
+  {% if messages %}
+  <div id="toast-region" style="position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:0.5rem;pointer-events:none">
+    {% for message in messages %}
+    <div x-data="{show:true}" x-show="show" x-cloak
+         x-init="setTimeout(()=>show=false, 4000)"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 translate-y-2"
+         style="pointer-events:auto"
+         class="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-lg text-sm min-w-[280px] max-w-sm">
+      <span class="flex-1 text-foreground">{{ message }}</span>
+      <button @click="show=false" class="text-muted-foreground hover:text-foreground mt-0.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <script defer src="{% static 'uikit/js/uikit.js' %}"></script>
+  <script defer src="{% static 'uikit/js/vendor/alpine.min.js' %}"></script>
+  <script src="{% static 'uikit/js/vendor/htmx.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Dialog{% endblock %}
+{% block topbar_title %}Dialog{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Tamaños</h2>
+  <div class="demo-row">
+
+    <c-dialog size="sm">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">Small</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Diálogo pequeño</c-dialog-title>
+        <c-dialog-description>Ideal para confirmaciones rápidas.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        ¿Estás seguro de que quieres continuar con esta acción?
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button>Confirmar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="md">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">Medium</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Diálogo mediano</c-dialog-title>
+        <c-dialog-description>El tamaño por defecto para la mayoría de usos.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <c-input placeholder="Nombre completo" />
+          <c-input type="email" placeholder="Email" />
+        </div>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button>Guardar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="lg">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">Large</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Diálogo grande</c-dialog-title>
+        <c-dialog-description>Para formularios con más campos.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <c-input placeholder="Nombre" />
+          <c-input placeholder="Apellidos" />
+          <c-input type="email" placeholder="Email" />
+          <c-input type="tel" placeholder="Teléfono" />
+        </div>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button>Guardar cambios</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="xl">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">XL</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Diálogo extra grande</c-dialog-title>
+        <c-dialog-description>Para contenido complejo o tablas.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <c-alert variant="info">
+          <c-alert-title>Área de contenido amplia</c-alert-title>
+          <c-alert-description>Este tamaño es adecuado para previsualizar documentos, mostrar tablas de datos o cualquier contenido que necesite más espacio horizontal.</c-alert-description>
+        </c-alert>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cerrar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="2xl">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">2XL</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Diálogo 2XL</c-dialog-title>
+        <c-dialog-description>El más ancho antes de pantalla completa.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <c-textarea rows="8" placeholder="Escribe aquí contenido largo..."></c-textarea>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button>Enviar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="full">
+      <c-slot name="trigger"><c-button variant="outline" size="sm">Full</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Pantalla completa</c-dialog-title>
+        <c-dialog-description>Ocupa prácticamente toda la pantalla con pequeños márgenes.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <p>Contenido a pantalla completa. Ideal para editores, galerías o vistas detalladas.</p>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cerrar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Variantes de acción</h2>
+  <div class="demo-row">
+
+    <c-dialog size="sm">
+      <c-slot name="trigger"><c-button variant="destructive" size="sm">Eliminar</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>¿Eliminar elemento?</c-dialog-title>
+        <c-dialog-description>Esta acción no se puede deshacer. El elemento será eliminado permanentemente.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button variant="destructive">Sí, eliminar</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+    <c-dialog size="md">
+      <c-slot name="trigger"><c-button size="sm">Nueva entrada</c-button></c-slot>
+      <c-dialog-header>
+        <c-dialog-title>Crear entrada</c-dialog-title>
+        <c-dialog-description>Rellena los campos para crear una nueva entrada.</c-dialog-description>
+      </c-dialog-header>
+      <c-dialog-content>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <c-input placeholder="Título" />
+          <c-select>
+            <option value="">Categoría...</option>
+            <option>Tecnología</option>
+            <option>Diseño</option>
+            <option>Negocio</option>
+          </c-select>
+          <c-textarea placeholder="Descripción..." rows="4"></c-textarea>
+        </div>
+      </c-dialog-content>
+      <c-dialog-footer>
+        <c-button variant="outline" data-dialog-close>Cancelar</c-button>
+        <c-button>Crear</c-button>
+      </c-dialog-footer>
+    </c-dialog>
+
+  </div>
+</div>
+
+{% endblock %}

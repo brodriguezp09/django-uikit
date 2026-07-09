@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Checkbox &amp; Radio{% endblock %}
+{% block topbar_title %}Checkbox &amp; Radio{% endblock %}
+
+{% block content %}
+
+{% comment %} CHECKBOX {% endcomment %}
+<div class="demo-section">
+  <h2>Checkbox</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem">
+    <c-checkbox name="a">Accept terms and conditions</c-checkbox>
+    <c-checkbox name="b" checked>Already checked</c-checkbox>
+    <c-checkbox name="c" disabled>Disabled unchecked</c-checkbox>
+    <c-checkbox name="d" checked disabled>Disabled checked</c-checkbox>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Checkbox — sizes</h2>
+  <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+    <c-checkbox size="sm" name="sz-sm">Small</c-checkbox>
+    <c-checkbox size="md" name="sz-md">Medium</c-checkbox>
+    <c-checkbox size="lg" name="sz-lg">Large</c-checkbox>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Checkbox — group</h2>
+  <fieldset style="border:none;padding:0;display:flex;flex-direction:column;gap:0.5rem">
+    <legend style="font-size:0.8rem;font-weight:500;margin-bottom:0.75rem">
+      Select your interests
+    </legend>
+    <c-checkbox name="interests" value="design">Design</c-checkbox>
+    <c-checkbox name="interests" value="frontend">Frontend</c-checkbox>
+    <c-checkbox name="interests" value="backend" checked>Backend</c-checkbox>
+    <c-checkbox name="interests" value="devops">DevOps</c-checkbox>
+  </fieldset>
+</div>
+
+{% comment %} RADIO {% endcomment %}
+<div class="demo-section">
+  <h2>Radio</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem">
+    <c-radio name="plan" value="free">Free</c-radio>
+    <c-radio name="plan" value="pro" checked>Pro</c-radio>
+    <c-radio name="plan" value="enterprise">Enterprise</c-radio>
+    <c-radio name="plan" value="none" disabled>Disabled option</c-radio>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Radio — sizes</h2>
+  <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+    <c-radio size="sm" name="rsz" value="sm">Small</c-radio>
+    <c-radio size="md" name="rsz" value="md" checked>Medium</c-radio>
+    <c-radio size="lg" name="rsz" value="lg">Large</c-radio>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Radio — group</h2>
+  <fieldset style="border:none;padding:0;display:flex;flex-direction:column;gap:0.5rem">
+    <legend style="font-size:0.8rem;font-weight:500;margin-bottom:0.75rem">
+      Billing cycle
+    </legend>
+    <c-radio name="billing" value="monthly" checked>Monthly</c-radio>
+    <c-radio name="billing" value="yearly">Yearly (save 20%)</c-radio>
+  </fieldset>
+</div>
+
+{% comment %} EN UN FORM REAL {% endcomment %}
+<div class="demo-section">
+  <h2>En un form real</h2>
+  <form style="display:flex;flex-direction:column;gap:1.5rem;max-width:26rem">
+
+    <div style="display:flex;flex-direction:column;gap:0.375rem">
+      <label style="font-size:0.8rem;font-weight:500">Name</label>
+      <c-input name="name" placeholder="Jane Doe" />
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.5rem">
+      <span style="font-size:0.8rem;font-weight:500">Plan</span>
+      <c-radio name="plan2" value="free">Free</c-radio>
+      <c-radio name="plan2" value="pro" checked>Pro — $12/mo</c-radio>
+      <c-radio name="plan2" value="enterprise">Enterprise</c-radio>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.5rem">
+      <span style="font-size:0.8rem;font-weight:500">Options</span>
+      <c-checkbox name="newsletter">Subscribe to newsletter</c-checkbox>
+      <c-checkbox name="tos" checked>I accept the terms of service</c-checkbox>
+    </div>
+
+    <div class="demo-row">
+      <c-button type="submit">Continue</c-button>
+      <c-button variant="ghost" type="reset">Cancel</c-button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

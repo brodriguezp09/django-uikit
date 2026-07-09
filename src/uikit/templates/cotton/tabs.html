@@ -1,0 +1,7 @@
+{% load uikit %}
+<c-vars default="" variant="line" />
+{% uid as tid %}
+<div x-data="{active:'{{ default }}',variant:'{{ variant }}'}"
+     id="{{ tid }}" {{ attrs }}>
+  {{ slot }}
+</div>

@@ -1,0 +1,66 @@
+{% load uikit %}
+<c-vars base_url="?page=" size="md" align="left" />
+
+{% if page_obj %}
+<nav class="flex items-center gap-1 {% if align == 'center' %}justify-center{% elif align == 'right' %}justify-end{% endif %}"
+     aria-label="Paginación" {{ attrs }}>
+
+  {# ── Previous ──────────────────────────────────────────────────────────── #}
+  {% if page_obj.has_previous %}
+    <a href="{{ base_url }}{{ page_obj.previous_page_number }}"
+       class="inline-flex items-center gap-1.5 rounded-md font-medium transition-colors select-none
+              hover:bg-accent hover:text-accent-foreground {{ size|pagination_nav_size }}"
+       aria-label="Página anterior">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Anterior
+    </a>
+  {% else %}
+    <span class="inline-flex items-center gap-1.5 rounded-md font-medium select-none
+                 opacity-40 pointer-events-none {{ size|pagination_nav_size }}"
+          aria-disabled="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Anterior
+    </span>
+  {% endif %}
+
+  {# ── Page numbers ──────────────────────────────────────────────────────── #}
+  {% for i in page_obj|elided_page_range %}
+    {% if i|is_ellipsis %}
+      <span class="inline-flex items-center justify-center select-none text-muted-foreground {{ size|pagination_item_size }}">···</span>
+    {% elif i == page_obj.number %}
+      <span class="inline-flex items-center justify-center rounded-md font-medium select-none
+                   bg-primary text-primary-foreground {{ size|pagination_item_size }}"
+            aria-current="page">{{ i }}</span>
+    {% else %}
+      <a href="{{ base_url }}{{ i }}"
+         class="inline-flex items-center justify-center rounded-md font-medium transition-colors select-none
+                hover:bg-accent hover:text-accent-foreground {{ size|pagination_item_size }}">{{ i }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {# ── Next ─────────────────────────────────────────────────────────────── #}
+  {% if page_obj.has_next %}
+    <a href="{{ base_url }}{{ page_obj.next_page_number }}"
+       class="inline-flex items-center gap-1.5 rounded-md font-medium transition-colors select-none
+              hover:bg-accent hover:text-accent-foreground {{ size|pagination_nav_size }}"
+       aria-label="Página siguiente">
+      Siguiente
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  {% else %}
+    <span class="inline-flex items-center gap-1.5 rounded-md font-medium select-none
+                 opacity-40 pointer-events-none {{ size|pagination_nav_size }}"
+          aria-disabled="true">
+      Siguiente
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </span>
+  {% endif %}
+
+</nav>
+
+{# Page info line (optional slot) #}
+{% if slot %}
+<p class="mt-3 text-xs text-muted-foreground {% if align == 'center' %}text-center{% elif align == 'right' %}text-right{% endif %}">{{ slot }}</p>
+{% endif %}
+
+{% endif %}

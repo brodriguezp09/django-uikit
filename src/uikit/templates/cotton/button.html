@@ -1,0 +1,9 @@
+{% load uikit %}
+<c-vars variant="default" size="md" loading="false" type="button" />
+
+<button
+  type="{{ type }}"
+  {% if loading == "true" %}disabled{% endif %}
+  class="{{ variant|button_classes:size }}"
+  {{ attrs }}
+>{% if loading == "true" %}<c-icon.loader-2 class="w-4 h-4 animate-spin" aria-hidden="true" />{% endif %}{{ slot }}</button>

@@ -1,0 +1,17 @@
+<c-vars href="" />
+<li class="inline-flex items-center gap-1.5">
+  <svg class="[li:first-child>&]:hidden w-3.5 h-3.5 shrink-0 opacity-50"
+       viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <polyline points="9 18 15 12 9 6"/>
+  </svg>
+  {% if href %}
+    <a href="{{ href }}"
+       class="hover:text-foreground transition-colors duration-150 truncate max-w-[160px]"
+       {{ attrs }}>{{ slot }}</a>
+  {% else %}
+    <span class="text-foreground font-medium truncate max-w-[200px]"
+          aria-current="page">{{ slot }}</span>
+  {% endif %}
+</li>

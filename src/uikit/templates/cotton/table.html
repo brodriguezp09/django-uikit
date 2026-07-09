@@ -1,0 +1,6 @@
+<c-vars striped="false" size="md" />
+<div class="w-full overflow-x-auto" {{ attrs }}>
+  <table class="w-full text-sm table-size-{{ size }} {% if striped == 'true' %}table-striped{% endif %}">
+    {{ slot }}
+  </table>
+</div>

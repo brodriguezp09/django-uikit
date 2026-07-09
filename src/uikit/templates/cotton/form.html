@@ -1,0 +1,5 @@
+<c-vars method="post" action="" />
+<form method="{{ method }}"{% if action %} action="{{ action }}"{% endif %} {{ attrs }}>
+  {% csrf_token %}
+  {{ slot }}
+</form>

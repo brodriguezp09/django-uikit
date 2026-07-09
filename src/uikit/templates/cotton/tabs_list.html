@@ -1,0 +1,9 @@
+<div role="tablist"
+     :class="{
+       'flex border-b border-border gap-0': variant==='line',
+       'inline-flex gap-1 p-1 bg-muted rounded-lg': variant==='pills',
+       'flex gap-0': variant==='boxed'
+     }"
+     {{ attrs }}>
+  {{ slot }}
+</div>

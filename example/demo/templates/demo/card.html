@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Card{% endblock %}
+{% block topbar_title %}Card{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Estructura completa</h2>
+  <div style="max-width:22rem">
+    <c-card>
+      <c-card-header>
+        <c-card-title>Bienvenido</c-card-title>
+        <c-card-description>Gestiona tu cuenta desde aqui.</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <p style="font-size:0.875rem;line-height:1.6">
+          Aqui puedes ver un resumen de tu actividad reciente,
+          actualizar tu perfil y configurar tus preferencias.
+        </p>
+      </c-card-content>
+      <c-card-footer>
+        <c-button size="sm">Ir al perfil</c-button>
+        <c-button variant="ghost" size="sm">Cerrar</c-button>
+      </c-card-footer>
+    </c-card>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Solo header + content</h2>
+  <div style="max-width:22rem">
+    <c-card>
+      <c-card-header>
+        <c-card-title>Estadisticas</c-card-title>
+        <c-card-description>Ultimo mes</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div>
+            <p style="font-size:1.75rem;font-weight:700">1,284</p>
+            <p style="font-size:0.75rem;color:hsl(var(--muted-foreground))">Visitas</p>
+          </div>
+          <div>
+            <p style="font-size:1.75rem;font-weight:700">94.2%</p>
+            <p style="font-size:0.75rem;color:hsl(var(--muted-foreground))">Satisfaccion</p>
+          </div>
+          <div>
+            <p style="font-size:1.75rem;font-weight:700">38</p>
+            <p style="font-size:0.75rem;color:hsl(var(--muted-foreground))">Proyectos</p>
+          </div>
+          <div>
+            <p style="font-size:1.75rem;font-weight:700">12</p>
+            <p style="font-size:0.75rem;color:hsl(var(--muted-foreground))">Pendientes</p>
+          </div>
+        </div>
+      </c-card-content>
+    </c-card>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Card con formulario</h2>
+  <div style="max-width:22rem">
+    <c-card>
+      <c-card-header>
+        <c-card-title>Iniciar sesion</c-card-title>
+        <c-card-description>Introduce tus credenciales.</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <form style="display:flex;flex-direction:column;gap:0.875rem">
+          <div style="display:flex;flex-direction:column;gap:0.375rem">
+            <label style="font-size:0.8rem;font-weight:500">Email</label>
+            <c-input type="email" placeholder="tu@email.com" name="email" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.375rem">
+            <label style="font-size:0.8rem;font-weight:500">Contrasena</label>
+            <c-input type="password" placeholder="••••••••" name="password" />
+          </div>
+          <c-checkbox name="remember">Recordarme</c-checkbox>
+      </c-card-content>
+      <c-card-footer>
+        <c-button type="submit" style="width:100%">Entrar</c-button>
+      </c-card-footer>
+        </form>
+    </c-card>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Grid de cards</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:52rem">
+
+    <c-card>
+      <c-card-header>
+        <c-card-title>Diseno</c-card-title>
+        <c-card-description>UI / UX</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <p style="font-size:0.8rem;color:hsl(var(--muted-foreground))">
+          Figma, Tailwind, sistemas de diseno.
+        </p>
+      </c-card-content>
+    </c-card>
+
+    <c-card>
+      <c-card-header>
+        <c-card-title>Frontend</c-card-title>
+        <c-card-description>Web</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <p style="font-size:0.8rem;color:hsl(var(--muted-foreground))">
+          Django, HTMX, Alpine.js.
+        </p>
+      </c-card-content>
+    </c-card>
+
+    <c-card>
+      <c-card-header>
+        <c-card-title>Backend</c-card-title>
+        <c-card-description>API</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <p style="font-size:0.8rem;color:hsl(var(--muted-foreground))">
+          Python, Django REST, PostgreSQL.
+        </p>
+      </c-card-content>
+    </c-card>
+
+    <c-card>
+      <c-card-header>
+        <c-card-title>DevOps</c-card-title>
+        <c-card-description>Infra</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <p style="font-size:0.8rem;color:hsl(var(--muted-foreground))">
+          Docker, Railway, CI/CD.
+        </p>
+      </c-card-content>
+    </c-card>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Card sin padding (imagen)</h2>
+  <div style="max-width:22rem">
+    <c-card>
+      <div style="height:8rem;background:linear-gradient(135deg,hsl(var(--primary)),hsl(var(--muted)));border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0"></div>
+      <c-card-header>
+        <c-card-title>Proyecto Alpha</c-card-title>
+        <c-card-description>Lanzamiento Q3 2026</c-card-description>
+      </c-card-header>
+      <c-card-footer>
+        <c-button variant="outline" size="sm">Ver detalles</c-button>
+        <c-button variant="ghost" size="sm"><c-icon.external-link class="w-4 h-4" /></c-button>
+      </c-card-footer>
+    </c-card>
+  </div>
+</div>
+
+{% endblock %}

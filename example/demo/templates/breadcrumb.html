@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Breadcrumb{% endblock %}
+{% block topbar_title %}Breadcrumb{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Básico</h2>
+  <div class="demo-group">
+    <c-breadcrumb>
+      <c-breadcrumb-item href="/">Inicio</c-breadcrumb-item>
+      <c-breadcrumb-item>Dashboard</c-breadcrumb-item>
+    </c-breadcrumb>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Tres niveles</h2>
+  <div class="demo-group">
+    <c-breadcrumb>
+      <c-breadcrumb-item href="/">Inicio</c-breadcrumb-item>
+      <c-breadcrumb-item href="/productos/">Productos</c-breadcrumb-item>
+      <c-breadcrumb-item>Portátiles</c-breadcrumb-item>
+    </c-breadcrumb>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Ruta larga</h2>
+  <div class="demo-group">
+    <c-breadcrumb>
+      <c-breadcrumb-item href="/">Inicio</c-breadcrumb-item>
+      <c-breadcrumb-item href="/tienda/">Tienda</c-breadcrumb-item>
+      <c-breadcrumb-item href="/tienda/electronica/">Electrónica</c-breadcrumb-item>
+      <c-breadcrumb-item href="/tienda/electronica/portatiles/">Portátiles</c-breadcrumb-item>
+      <c-breadcrumb-item>MacBook Pro 16" M3 Max</c-breadcrumb-item>
+    </c-breadcrumb>
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Dentro de una card</h2>
+  <div class="demo-group" style="max-width:480px;">
+    <c-card>
+      <c-card-header>
+        <c-breadcrumb>
+          <c-breadcrumb-item href="/">Inicio</c-breadcrumb-item>
+          <c-breadcrumb-item href="/usuarios/">Usuarios</c-breadcrumb-item>
+          <c-breadcrumb-item>Perfil</c-breadcrumb-item>
+        </c-breadcrumb>
+        <c-card-title>Editar perfil</c-card-title>
+        <c-card-description>Actualiza tu información personal.</c-card-description>
+      </c-card-header>
+      <c-card-content>
+        <c-input placeholder="Nombre completo" />
+      </c-card-content>
+    </c-card>
+  </div>
+</div>
+
+{% endblock %}

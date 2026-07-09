@@ -1,0 +1,17 @@
+{
+  "name": "django-uikit-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tailwind build pipeline for django-uikit (not distributed with the package)",
+  "scripts": {
+    "build": "tailwindcss -i ./input.css -o ../src/uikit/static/uikit/css/uikit.css --minify",
+    "watch": "tailwindcss -i ./input.css -o ../src/uikit/static/uikit/css/uikit.css --watch"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.17.0",
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "tinymce": "^6.8.6"
+  }
+}

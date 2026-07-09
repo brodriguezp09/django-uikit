@@ -1,0 +1,36 @@
+{% load uikit %}
+<c-vars position="bottom" align="start" width="sm" />
+{% uid as pid %}
+<div x-data="{open: false}"
+     @keydown.escape.window="open = false"
+     @click.outside="open = false"
+     class="relative inline-block"
+     id="{{ pid }}"
+     {{ attrs }}>
+
+  <!-- Trigger -->
+  <div @click.stop="open = !open" class="inline-block cursor-pointer">
+    {{ slot }}
+  </div>
+
+  <!-- Panel -->
+  <div x-show="open"
+       x-cloak
+       style="display:none"
+       x-transition:enter="transition ease-out duration-150"
+       x-transition:enter-start="opacity-0 scale-95"
+       x-transition:enter-end="opacity-100 scale-100"
+       x-transition:leave="transition ease-in duration-100"
+       x-transition:leave-start="opacity-100 scale-100"
+       x-transition:leave-end="opacity-0 scale-95"
+       role="dialog"
+       class="absolute z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg
+              {% if width == 'xs' %}w-48{% elif width == 'sm' %}w-64{% elif width == 'md' %}w-80{% elif width == 'lg' %}w-96{% elif width == 'auto' %}w-auto min-w-max{% else %}w-64{% endif %}
+              {% if position == 'top' %}bottom-full mb-2 {% if align == 'end' %}right-0{% elif align == 'center' %}left-1/2 -translate-x-1/2{% else %}left-0{% endif %}
+              {% elif position == 'left' %}right-full top-0 mr-2
+              {% elif position == 'right' %}left-full top-0 ml-2
+              {% else %}top-full mt-2 {% if align == 'end' %}right-0{% elif align == 'center' %}left-1/2 -translate-x-1/2{% else %}left-0{% endif %}{% endif %}">
+    {{ content }}
+  </div>
+
+</div>

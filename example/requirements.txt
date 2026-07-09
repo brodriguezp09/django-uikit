@@ -1,0 +1,4 @@
+django>=4.2
+django-cotton>=1.0
+# Install the local uikit package in editable mode:
+#   pip install -e ..

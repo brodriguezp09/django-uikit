@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Alert{% endblock %}
+{% block topbar_title %}Alert{% endblock %}
+
+{% block content %}
+
+<div class="demo-section">
+  <h2>Variantes</h2>
+  <div class="demo-group" style="max-width: 520px; display: flex; flex-direction: column; gap: 0.75rem;">
+
+    <c-alert variant="default">
+      <c-alert-title>Información</c-alert-title>
+      <c-alert-description>Este es un alert por defecto sin variante semántica.</c-alert-description>
+    </c-alert>
+
+    <c-alert variant="success">
+      <c-alert-title>¡Guardado con éxito!</c-alert-title>
+      <c-alert-description>Los cambios se han guardado correctamente en la base de datos.</c-alert-description>
+    </c-alert>
+
+    <c-alert variant="destructive">
+      <c-alert-title>Error al procesar</c-alert-title>
+      <c-alert-description>No se ha podido completar la operación. Inténtalo de nuevo.</c-alert-description>
+    </c-alert>
+
+    <c-alert variant="warning">
+      <c-alert-title>Atención</c-alert-title>
+      <c-alert-description>Esta acción no se puede deshacer. Revisa los datos antes de continuar.</c-alert-description>
+    </c-alert>
+
+    <c-alert variant="info">
+      <c-alert-title>Nueva versión disponible</c-alert-title>
+      <c-alert-description>La versión 2.0 ya está disponible. Actualiza para obtener las últimas mejoras.</c-alert-description>
+    </c-alert>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Solo título (sin descripción)</h2>
+  <div class="demo-group" style="max-width: 520px; display: flex; flex-direction: column; gap: 0.75rem;">
+
+    <c-alert variant="success">
+      <c-alert-title>Registro completado correctamente.</c-alert-title>
+    </c-alert>
+
+    <c-alert variant="destructive">
+      <c-alert-title>Las credenciales no son válidas.</c-alert-title>
+    </c-alert>
+
+    <c-alert variant="warning">
+      <c-alert-title>Tu sesión expirará en 5 minutos.</c-alert-title>
+    </c-alert>
+
+  </div>
+</div>
+
+<div class="demo-section">
+  <h2>Ancho completo</h2>
+  <div class="demo-group" style="display: flex; flex-direction: column; gap: 0.75rem;">
+
+    <c-alert variant="info">
+      <c-alert-title>Mantenimiento programado</c-alert-title>
+      <c-alert-description>El sistema estará en mantenimiento el domingo 15 de junio de 02:00 a 04:00 (CET). Durante este período algunas funciones no estarán disponibles.</c-alert-description>
+    </c-alert>
+
+  </div>
+</div>
+
+{% endblock %}

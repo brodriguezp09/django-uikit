@@ -1,0 +1,48 @@
+<c-vars value="0" max="100" size="md" color="primary" label="" show_value="false" indeterminate="false" />
+<div class="w-full" {{ attrs }}>
+
+  {% if label or show_value == 'true' %}
+  <div class="flex items-center justify-between mb-1.5">
+    {% if label %}
+    <span class="text-sm font-medium text-foreground">{{ label }}</span>
+    {% endif %}
+    {% if show_value == 'true' and indeterminate != 'true' %}
+    <span class="text-xs text-muted-foreground tabular-nums">{{ value }}%</span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div role="progressbar"
+       aria-valuenow="{% if indeterminate != 'true' %}{{ value }}{% endif %}"
+       aria-valuemin="0"
+       aria-valuemax="{{ max }}"
+       class="relative w-full overflow-hidden rounded-full bg-muted
+              {% if size == 'sm' %}h-1.5
+              {% elif size == 'lg' %}h-4
+              {% elif size == 'xl' %}h-6
+              {% else %}h-2.5{% endif %}">
+
+    {% if indeterminate == 'true' %}
+    <div class="absolute inset-0 rounded-full
+                {% if color == 'primary' %}bg-primary
+                {% elif color == 'destructive' %}bg-destructive
+                {% elif color == 'success' %}bg-emerald-500
+                {% elif color == 'warning' %}bg-amber-500
+                {% elif color == 'info' %}bg-sky-500
+                {% else %}bg-{{ color }}{% endif %}"
+         style="animation: progress-indeterminate 1.5s ease-in-out infinite;">
+    </div>
+    {% else %}
+    <div class="h-full rounded-full transition-all duration-500 ease-out
+                {% if color == 'primary' %}bg-primary
+                {% elif color == 'destructive' %}bg-destructive
+                {% elif color == 'success' %}bg-emerald-500
+                {% elif color == 'warning' %}bg-amber-500
+                {% elif color == 'info' %}bg-sky-500
+                {% else %}bg-{{ color }}{% endif %}"
+         style="width: {{ value }}%">
+    </div>
+    {% endif %}
+
+  </div>
+</div>

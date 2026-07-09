@@ -1,0 +1,45 @@
+{% load uikit %}
+<c-vars src="" alt="" size="md" shape="circle" status="" />
+<span class="relative inline-flex shrink-0 select-none
+  {% if size == 'sm'  %}w-6  h-6  text-[10px]
+  {% elif size == 'lg'%}w-10 h-10 text-sm
+  {% elif size == 'xl'%}w-14 h-14 text-lg
+  {% elif size == '2xl'%}w-20 h-20 text-2xl
+  {% else             %}w-8  h-8  text-xs{% endif %}
+  {% if shape == 'square' %}rounded-lg{% else %}rounded-full{% endif %}"
+  {{ attrs }}>
+
+  {% if src %}
+  <img src="{{ src }}" alt="{{ alt }}"
+       class="w-full h-full object-cover {% if shape == 'square' %}rounded-lg{% else %}rounded-full{% endif %}"
+       onerror="this.style.display='none';this.parentElement.querySelector('[data-avatar-fallback]').style.display='flex'">
+  <span data-avatar-fallback style="display:none"
+        class="w-full h-full font-semibold flex items-center justify-center
+               {% if shape == 'square' %}rounded-lg{% else %}rounded-full{% endif %}
+               {{ alt|avatar_color }}">
+    {{ alt|initials }}
+  </span>
+  {% else %}
+  <span class="w-full h-full font-semibold flex items-center justify-center
+               {% if shape == 'square' %}rounded-lg{% else %}rounded-full{% endif %}
+               {% if alt %}{{ alt|avatar_color }}{% else %}bg-muted text-muted-foreground{% endif %}">
+    {% if alt %}{{ alt|initials }}{% else %}
+    <svg class="w-[55%] h-[55%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    {% endif %}
+  </span>
+  {% endif %}
+
+  {% if status %}
+  <span class="absolute rounded-full ring-2 ring-background
+    {% if size == 'sm'  %}w-1.5 h-1.5 -bottom-px -right-px
+    {% elif size == 'lg'%}w-2.5 h-2.5 bottom-0 right-0
+    {% elif size == 'xl'%}w-3   h-3   bottom-0.5 right-0.5
+    {% else             %}w-2   h-2   bottom-0 right-0{% endif %}
+    {% if status == 'online'  %}bg-green-500
+    {% elif status == 'busy'  %}bg-destructive
+    {% elif status == 'away'  %}bg-yellow-400
+    {% else                   %}bg-muted-foreground{% endif %}">
+  </span>
+  {% endif %}
+
+</span>

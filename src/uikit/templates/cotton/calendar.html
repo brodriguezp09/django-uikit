@@ -1,0 +1,89 @@
+{% load uikit %}
+<c-vars days="" year="" month="" max="" clickable_default="false" nav="true" title="" />
+
+{% uikit_calendar_grid days year month max clickable_default as cal %}
+
+{# Eventos que emite:
+   - uikit-calendar-day  (detail: {date})            → click en día cliqueable sin url
+   - uikit-calendar-nav  (detail: {year, month})     → flechas de navegación
+   Si el día trae 'url' en sus datos, el click navega a esa URL. #}
+<div x-data="uikitCalendar"
+     class="relative w-full max-w-sm bg-card border border-border rounded-lg overflow-hidden"
+     {{ attrs }}>
+
+  {# ── Cabecera ── #}
+  <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-border">
+    <div class="text-sm font-semibold capitalize">
+      {% if title %}{{ title }}{% else %}{{ cal.month_name }} <span class="font-mono font-normal text-muted-foreground">{{ cal.year }}</span>{% endif %}
+    </div>
+    {% if nav == 'true' %}
+    <div class="flex items-center gap-0.5">
+      <button type="button"
+              aria-label="Mes anterior"
+              @click="$dispatch('uikit-calendar-nav', {year: {{ cal.prev.year }}, month: {{ cal.prev.month }}})"
+              class="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button"
+              aria-label="Mes siguiente"
+              @click="$dispatch('uikit-calendar-nav', {year: {{ cal.next.year }}, month: {{ cal.next.month }}})"
+              class="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="p-2.5">
+    {# ── Días de la semana ── #}
+    <div class="grid grid-cols-7 gap-0.5 mb-1">
+      {% for wd in cal.wdays %}
+      <div class="text-center text-xs text-muted-foreground font-medium py-1">{{ wd }}</div>
+      {% endfor %}
+    </div>
+
+    {# ── Rejilla del mes ── #}
+    <div class="grid grid-cols-7 gap-0.5"
+         @click="onCellClick($event)"
+         @mouseover="onCellEnter($event)"
+         @mouseout="onCellLeave($event)">
+      {% for week in cal.weeks %}
+        {% for cell in week %}
+          {% if cell.in_month %}
+            {% if cell.clickable or cell.label %}
+            {# botón real; si no es cliqueable pero tiene datos, se apaga con .cal-day-off (el tooltip sigue funcionando) #}
+            <button type="button"
+                    class="cal-day cal-heat-{{ cell.heat }}{% if not cell.clickable %} cal-day-off{% endif %}{% if cell.today %} cal-today{% endif %}"
+                    data-cal-day="{{ cell.iso }}"
+                    data-clickable="{{ cell.clickable|yesno:'true,false' }}"
+                    {% if cell.url %}data-url="{{ cell.url }}"{% endif %}
+                    {% if cell.label %}data-label="{{ cell.label }}"{% endif %}
+                    {% if cell.detail %}data-detail="{{ cell.detail }}"{% endif %}>
+              <span>{{ cell.day }}</span>
+              {% if cell.value %}<span class="cal-dot"></span>{% endif %}
+            </button>
+            {% else %}
+            <button type="button" disabled
+                    class="cal-day{% if cell.today %} cal-today{% endif %}">
+              <span>{{ cell.day }}</span>
+            </button>
+            {% endif %}
+          {% else %}
+          <div class="aspect-square"></div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ── Tooltip (uno por calendario, posicionado por JS) ── #}
+  <div x-ref="tip"
+       x-cloak
+       :class="tipVisible ? '' : 'hidden'"
+       class="absolute z-50 max-w-[240px] bg-popover text-popover-foreground border border-border
+              rounded-md shadow-md px-3 py-2 text-xs pointer-events-none cal-tip">
+    <p class="font-medium" x-text="tipLabel"></p>
+    <p class="text-muted-foreground mt-0.5" x-text="tipDetail" x-show="tipDetail"></p>
+  </div>
+
+</div>
